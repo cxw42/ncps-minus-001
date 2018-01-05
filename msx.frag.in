@@ -1,0 +1,259 @@
+// msx.frag by cxw/Necroposters.  CC-BY-SA 3.0
+// https://bitbucket.org/necroposters/ncps-minus-001
+<?= "//This file is generated from msx.frag.in using perlpp.  DO NOT EDIT" ?>
+precision highp int;precision highp float;
+
+<?:include music.frag.inc ?>
+
+// Manual sync
+#define MUSIC_START_TIME (0.0) //(0.75)
+    // how long to wait before starting the music
+
+#define MUSIC_DURATION_SEC (180.0)
+    // ShaderToy only generates 3min of music
+
+// Dynamics - how much the first beat of the measure differs from the
+// rest of the measure.
+#define DYN_EXP (2.0)
+
+// Computed parameters //////////////////////////////////////////////////
+#define PATTERN_DURATION_SEC (SPB * BPP)
+    // = SPP = S/B * B/P
+
+// Constants ////////////////////////////////////////////////////////////
+#define PI (3.1415926535897932384626433832795028841971)
+    // from memory :)
+#define TWO_PI (6.283185307179586)
+#define ONE_OVER_TWO_PI (0.15915494309644431437107064141535)
+    // not from memory :) :)
+#define HALF_PI (1.5707963267948966192313216916398)
+#define ONE_OVER_HALF_PI (0.63661977236758134307553505349006)
+
+// Utils ////////////////////////////////////////////////////////////////
+float rand(float n){    // http://shadertoy.wikia.com/wiki/Noise
+    return fract(cos(n*89.42)*343.42);
+}
+<?#
+
+float scalesin(in float bot, in float top, in float x)
+{   //rescale [-1,1] to [bot, top]
+    return mix(bot, top, clamp((x+1.0)*0.5, 0.0, 1.0));
+}
+?>
+
+<?#
+// Kick drum ////////////////////////////////////////////////////////////
+
+#define KICK_ATTACK (0.008)  //ms
+#define KICK_DSR (0.1)     //decay, sustain, release
+
+float do_kick(in float beat_in_pattern, in float time_in_beat)
+{
+    float local_time;   // time since note-on
+
+    float is_even_beat = step(1.0, mod(beat_in_pattern, 2.0));
+    local_time = mix(0.0, time_in_beat, is_even_beat);
+        // time stuck at 0 during odd beats (*B*); runs during beats 2 and 4
+        // of each measure.
+
+    float kick_envelope = smoothstep(0.0,KICK_ATTACK,local_time);   //attack
+    kick_envelope *= (1.0-smoothstep(KICK_ATTACK,KICK_ATTACK+KICK_DSR, //DSR
+                                            local_time));
+
+    float kick_sample = sin(80.0*TWO_PI*local_time);    // The basic waveform
+        // Using sin() => t=0 means no sound. (*B*)
+    kick_sample *= kick_envelope;                       // Apply the envelope
+
+    return kick_sample;
+} //do_kick
+?>
+
+// Triangle /////////////////////////////////////////////////////////////
+
+float do_tri(in float time, in float freq_hz, in float period_sec)
+{ // additively synthesize something vaguely like an NES triangle
+    float phase_rad = mod(time, period_sec) * TWO_PI * freq_hz;
+    float phase_within_quadrant = mod(phase_rad, HALF_PI);
+    float phase_at_quadrant_start = phase_rad - phase_within_quadrant;
+    float ramp_start = sin(phase_at_quadrant_start);
+    float ramp_end = sin(phase_at_quadrant_start + HALF_PI);
+
+    float pct = phase_within_quadrant * ONE_OVER_HALF_PI;
+    float retval = mix(ramp_start, ramp_end, pct);
+
+    retval += 0.2*cos(TWO_PI * freq_hz * time);             // sag/rise
+    //retval += 0.05*sin(32.0 * TWO_PI * freq_hz * time);   // steps
+        // Sounds less harsh on my machine without this.
+
+    retval *= 0.9;      //leave a bit of room
+    retval += 0.006;    //DC balance (sort of)
+
+    return retval;
+} //do_tri
+
+// Square ///////////////////////////////////////////////////////////////
+
+#define MELODY_RAMP_TIME_SEC (0.02)
+    // Attack time
+#define MELODY_RAMPDOWN_TIME_SEC (0.05)
+    // Release time
+
+float do_square(in float time, in float freq_hz, in float period_sec)
+{ // synthesize a square wave
+    float phase_01 = mod(time, period_sec) * freq_hz;
+        // phase, from 0 to 1 in each cycle.  mod(time,period) gives us
+        // time in units of periods, then *freq gives 0..1
+    float whichpart = sign(0.5-phase_01);   // square -1 to 1
+        // positive in the first half of the cycle; negative in the second
+    float retval = (1.0 + whichpart) * 0.5; // square 0 to 1
+
+    return retval;
+} //do_square
+
+// Song data ////////////////////////////////////////////////////////////
+
+<?= `python3 gen-msx.py` ?><?# can't use system(): it says "bad fd" on cygwin ?>
+<?# This defines get_song_data_melody() and get_song_data_harmony(). ?>
+
+// Melody ///////////////////////////////////////////////////////////////
+
+#define MELODY_RAMP_TIME_SEC (0.02)
+    // Attack time
+#define MELODY_RAMPDOWN_TIME_SEC (0.05)
+    // Release time
+
+<?# The unpacker - here because it occurs multiple places ?>
+<? sub unpack_note {
+    my ($prefix, $invar) = @_;
+    $prefix //= '';
+    $invar //= 'note';
+
+    return <<EOT
+
+    // Unpack the note
+    float ${prefix}pitchnum = ${invar}[0];
+    float ${prefix}freq_hz, ${prefix}period_sec;
+
+    {
+        vec2 ${prefix}fp = notefreq(${prefix}pitchnum);
+        ${prefix}freq_hz = ${prefix}fp[0];
+        ${prefix}period_sec = ${prefix}fp[1];
+    }
+
+    float ${prefix}dynamics = pow(${invar}[1], DYN_EXP);
+
+    float ${prefix}start_beat = ${invar}[2]; // should be <= beat_in_pattern
+    float ${prefix}end_beat = ${invar}[3];
+                                    // note covers [start_beat, end_beat)
+    float ${prefix}time_in_note =
+        max(0.0, time - (${prefix}start_beat * SPB));
+
+EOT
+;
+}
+?>
+
+float do_melody(in float beat_in_pattern, in float time)
+{ //time is the global time
+
+    // Get the current note (which may be a rest)
+    vec4 note = get_song_data_melody(beat_in_pattern);
+
+    <?= unpack_note() ?>
+
+    if(freq_hz<1.0) return 0.0;     //early bail on rests
+
+    //Make the sound.
+    float wave = do_square(time, freq_hz, period_sec);
+
+    // Envelope - smooth transition at beginning and end of note.
+
+    //attack
+    float envelope = smoothstep(0.0, MELODY_RAMP_TIME_SEC, time_in_note);
+
+    // release
+    float end_time = end_beat * SPB;
+    envelope *= (1.0 - smoothstep(end_time - MELODY_RAMPDOWN_TIME_SEC,
+                                    end_time, time_in_note));
+
+    return wave * envelope * dynamics;
+} //do_melody
+
+// Harmony //////////////////////////////////////////////////////////////
+
+#define HARMONY_RAMP_TIME_SEC (0.02)
+    // Attack time
+#define HARMONY_RAMPDOWN_TIME_SEC (0.05)
+    // Release time
+
+float do_harmony(in float beat_in_pattern, in float time)
+{ //time is the global time
+
+    // Get the current note (which may be a rest)
+    vec4 note = get_song_data_harmony(beat_in_pattern);
+
+    <?= unpack_note() ?>
+
+    if(freq_hz<1.0) return 0.0;     //early bail on rests
+
+    //Make the sound.
+    float wave = do_tri(time, freq_hz, period_sec);
+
+    // Envelope - smooth transition at beginning and end of note.
+
+    //attack
+    float envelope = smoothstep(0.0, HARMONY_RAMP_TIME_SEC, time_in_note);
+
+    // release
+    float end_time = end_beat * SPB;
+    envelope *= (1.0 - smoothstep(end_time - HARMONY_RAMPDOWN_TIME_SEC,
+                                    end_time, time_in_note));
+
+    return wave * envelope * dynamics;
+} //do_harmony
+
+// Jingle ///////////////////////////////////////////////////////////////
+
+// part names, since gen-msx doesn't know them yet.
+#define START_BLANK START_SECS_0
+#define START_MAIN START_SECS_1
+#define START_GREETZ START_SECS_2
+#define START_CREDZ START_SECS_3
+#define START_ENDPART START_SECS_4
+
+// mainSound() //////////////////////////////////////////////////////////
+
+vec2 mainSound( float time )
+{
+    float t = time + START_OFS_SEC;
+
+    //time += START_CREDZ; //DEBUG
+
+    if(t < MUSIC_START_TIME) { return vec2(0.0); }
+    t -= MUSIC_START_TIME;
+        //because I had better luck not starting right at t=0.
+
+    float music_t = mod(t, PATTERN_DURATION_SEC); //within one pattern
+    float beat_in_pattern = mod(music_t*BPS, BPP);
+    float time_in_beat = mod(music_t, SPB);
+
+    float L=0.0, R=0.0;
+
+//    if(time < END_LOGOFADEOUT) {            // Jingle
+//        vec2 result = do_jingle(beat_in_pattern, music_t);
+//        L = result.x;
+//        R = result.y;
+//    } else if(time < START_CREDZ) {         // Regular music
+        L = do_melody(beat_in_pattern, music_t);            //mono
+        R = do_harmony(beat_in_pattern, music_t);           //mono
+//    }
+
+    return vec2(    // a bit of stereo separation
+        mix(L, R, 0.25),
+        mix(L, R, 0.75)
+    );
+
+} //mainSound
+
+// vi: set ts=4 sts=4 sw=4 et ai: //
+
