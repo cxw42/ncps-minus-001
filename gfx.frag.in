@@ -34,6 +34,12 @@ void main( void )
 }
 <?:endif?><?#-Dgs?>
 
+// Round text
+#define ARC_CENTER (vec2(0.0, -10.0))
+    // Center of the arc in the plane of the text.  World coords, not screen.
+#define ARC_DEAD_RADIUS (10.0)
+    // Radial dead zone around ARC_CENTER
+
 // Voxel logo and related
 #define VLOGO_ORIGIN (vec3(6.0, 1.0, -2.0))
 #define MESSAGE_Z (0.1)
@@ -1461,6 +1467,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
     // The issue seems to be tied to origin, not direction.
 ?>
 
+    camera_look_at.y -= 5.0;    //DEBUG
     lookat(camera_pos, camera_look_at, camera_up,
             view, view_inv);
 
@@ -1599,7 +1606,16 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
             // message_hit_locn is where it hits z=MESSAGE_Z,
             // where the letters are.  For now, ignore text_origin.z.
 
-        did_hit_message = is_in_basic_message(message_hit_locn.xy, first_charidx,
+        // Map the Cartesian hit location to a polar hit location
+        vec2 polar;
+        float theta = atan(message_hit_locn.y, message_hit_locn.x);
+            // theta is on [-pi, pi]
+        float r = length(message_hit_locn.xy - ARC_CENTER);
+        polar.y = r - 5.0; //ARC_DEAD_RADIUS;   //DEBUG
+        polar.x = theta + PI * 20.0;   //DEBUG test
+
+        // Check the hit in the polar system
+        did_hit_message = is_in_basic_message(polar, first_charidx,
                             clip_charidx, text_origin.xy);
 
 //        // Also try the logo, during the intropart and on the right
