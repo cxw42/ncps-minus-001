@@ -48,6 +48,18 @@ void main( void )
 #define ARC_DEAD_RADIUS (10.0)
     // Radial dead zone around ARC_CENTER
 
+<? my $nsamples = undef; ?>
+    <?# can't define it within a block or it goes away at block end ?>
+
+<?:ifndef BUFA?>
+// How main samples from BUFA
+<? $nsamples = 4; ?>
+#define SAMP_OFS_1 (ivec2(-4,0))
+#define SAMP_OFS_2 (ivec2(+4,0))
+#define SAMP_OFS_3 (ivec2(0,-4))
+#define SAMP_OFS_4 (ivec2(0,+4))
+<?:endif?>
+
 // Voxel logo and related
 #define VLOGO_ORIGIN (vec3(6.0, 1.0, -2.0))
 #define MESSAGE_Z (0.1)
@@ -1242,8 +1254,8 @@ EOT
 <?= aliascl "line4", "main" ?>
 <?= aliascl "line5", "main" ?>
 <?= aliascl "line6", "main" ?>
-<?= aliascl "namedrop", "main" ?>
-<?= aliascl "greetz", "main" ?>
+<?= aliascl "nameus", "main" ?>
+<?= aliascl "greet", "main" ?>
 
 void do_cl_credz(in float partnum, in float charidx_frac, out vec3 camera_pos,
      out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg,
@@ -1258,9 +1270,9 @@ void do_cl_credz(in float partnum, in float charidx_frac, out vec3 camera_pos,
     light_pos.y += 4.0 * sin(charidx_frac);
 } //do_cl_main
 
-<?= aliascl "lastword", "main" ?>
-<?= aliascl "ncps", "main" ?>
-<?= aliascl "year", "main" ?>
+<?= aliascl "last1", "main" ?>
+<?= aliascl "ncps1", "main" ?>
+<?= aliascl "year1", "main" ?>
 <?= aliascl "endpart", "main" ?>
 
 //void do_cl_xport(in float partnum, in float charidx_frac, out vec3 camera_pos,
@@ -1421,21 +1433,9 @@ bool do_voxel_logo(
 
 } // do_voxel_logo
 
-// }}}1
-
-// MAIN ///////////////////////////////////////////////
-// {{{1
-
-void mainImage( out vec4 fragColor, in vec2 fragCoord )
+void renderItAll( in float the_time, in vec2 uv,
+                    out vec4 fragColor, in vec2 fragCoord )
 {
-    // Init
-    float the_time = iTime + START_OFS_SEC; //0.5*mod(iGlobalTime, 16.0)+S_PLAIN_START;
-    //the_time += (CREDZ_START - 2.0); //DEBUG
-
-    vec2 uv = fragCoord.xy/iResolution.xy;
-
-<?:ifdef BUFA?>
-    // BufA: render all
     init_charset();
 
     // --- Story ---
@@ -1695,12 +1695,39 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
     } else {                    // no hit - just use diffuse_matl
         fragColor = vec4(diffuse_matl, 1.0);
     }
+} //renderItAll
 
-<?:else?>
+// }}}1
+
+// MAIN ///////////////////////////////////////////////
+// {{{1
+
+void mainImage( out vec4 fragColor, in vec2 fragCoord )
+{
+    // Init
+    float the_time = iTime + START_OFS_SEC; //0.5*mod(iGlobalTime, 16.0)+S_PLAIN_START;
+    //the_time += (CREDZ_START - 2.0); //DEBUG
+
+    vec2 uv = fragCoord.xy/iResolution.xy;
+
+<?:ifndef BUFA?>
     // Main: grab from BufA
-    fragColor = texture(iChannel0, uv);
-    //or textureOffset
-<?:endif?><?#ifdef BUFA else?>
+    <?# fragColor = texture(iChannel0, uv);   //exact copy ?>
+
+    vec4 accum = vec4(0.0);
+    <? for my $idx (1..$nsamples) { ?>
+    accum += textureOffset(iChannel0, uv, SAMP_OFS_<?= $idx ?>);
+    <? } ?>
+    accum *= <?= pf(1/$nsamples) ?>;
+    accum = clamp(accum, 0.0, 1.0);
+    fragColor = accum;
+<?:endif?>
+
+<?:ifdef BUFA?>
+    // BufA: render all
+    renderItAll(the_time, uv, fragColor, fragCoord);
+
+<?:endif?><?#BUFA?>
 } //mainImage
 
 // }}}1

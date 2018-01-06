@@ -48,6 +48,11 @@ precision highp float;  //vectors and matrices.
 #define ARC_DEAD_RADIUS (10.0)
     // Radial dead zone around ARC_CENTER
 
+
+    
+
+
+
 // Voxel logo and related
 #define VLOGO_ORIGIN (vec3(6.0, 1.0, -2.0))
 #define MESSAGE_Z (0.1)
@@ -238,29 +243,29 @@ void init_charset()
 #define LINE1 (1.0)
 #define LINE1_START (2.00000000000000000000)
 #define LINE2 (2.0)
-#define LINE2_START (7.66666666666666696273)
+#define LINE2_START (7.83333333333333303727)
 #define LINE3 (3.0)
-#define LINE3_START (15.83333333333333214910)
+#define LINE3_START (16.16666666666666785090)
 #define LINE4 (4.0)
-#define LINE4_START (22.50000000000000000000)
+#define LINE4_START (23.00000000000000000000)
 #define LINE5 (5.0)
-#define LINE5_START (27.66666666666666785090)
+#define LINE5_START (28.33333333333333214910)
 #define LINE6 (6.0)
-#define LINE6_START (31.83333333333333570181)
-#define NAMEDROP (7.0)
-#define NAMEDROP_START (39.16666666666667140362)
-#define GREETZ (8.0)
-#define GREETZ_START (44.16666666666667140362)
+#define LINE6_START (32.66666666666666429819)
+#define NAMEUS (7.0)
+#define NAMEUS_START (40.16666666666666429819)
+#define GREET (8.0)
+#define GREET_START (45.16666666666666429819)
 #define CREDZ (9.0)
-#define CREDZ_START (55.00000000000000710543)
-#define LASTWORD (10.0)
-#define LASTWORD_START (65.16666666666667140362)
-#define NCPS (11.0)
-#define NCPS_START (70.66666666666667140362)
-#define YEAR (12.0)
-#define YEAR_START (73.66666666666667140362)
+#define CREDZ_START (56.00000000000000000000)
+#define LAST1 (10.0)
+#define LAST1_START (66.16666666666667140362)
+#define NCPS1 (11.0)
+#define NCPS1_START (71.66666666666667140362)
+#define YEAR1 (12.0)
+#define YEAR1_START (74.66666666666667140362)
 #define ENDPART (13.0)
-#define ENDPART_START (76.66666666666667140362)
+#define ENDPART_START (77.66666666666667140362)
 
 vec4 get_story(in float time)
 {   //returns vec4(partnum, charidx_frac, first_charidx, clip_charidx)
@@ -275,95 +280,95 @@ vec4 get_story(in float time)
         clip_charidx=0.0;
     } else
 
-    if(time<7.66666666666666696273) {
+    if(time<7.83333333333333303727) {
         partnum=LINE1;
         charidx_frac=(time-LINE1_START)*6.00000000000000000000;
         first_charidx=1.0;
-        clip_charidx=31.0;
+        clip_charidx=32.0;
     } else
 
-    if(time<15.83333333333333214910) {
+    if(time<16.16666666666666785090) {
         partnum=LINE2;
         charidx_frac=(time-LINE2_START)*6.00000000000000000000;
-        first_charidx=35.0;
-        clip_charidx=80.0;
+        first_charidx=36.0;
+        clip_charidx=82.0;
     } else
 
-    if(time<22.50000000000000000000) {
+    if(time<23.00000000000000000000) {
         partnum=LINE3;
         charidx_frac=(time-LINE3_START)*6.00000000000000000000;
-        first_charidx=84.0;
-        clip_charidx=124.0;
+        first_charidx=86.0;
+        clip_charidx=127.0;
     } else
 
-    if(time<27.66666666666666785090) {
+    if(time<28.33333333333333214910) {
         partnum=LINE4;
         charidx_frac=(time-LINE4_START)*6.00000000000000000000;
-        first_charidx=124.0;
-        clip_charidx=155.0;
+        first_charidx=127.0;
+        clip_charidx=159.0;
     } else
 
-    if(time<31.83333333333333570181) {
+    if(time<32.66666666666666429819) {
         partnum=LINE5;
         charidx_frac=(time-LINE5_START)*6.00000000000000000000;
-        first_charidx=155.0;
-        clip_charidx=180.0;
+        first_charidx=159.0;
+        clip_charidx=185.0;
     } else
 
-    if(time<39.16666666666667140362) {
+    if(time<40.16666666666666429819) {
         partnum=LINE6;
         charidx_frac=(time-LINE6_START)*6.00000000000000000000;
-        first_charidx=180.0;
-        clip_charidx=220.0;
+        first_charidx=185.0;
+        clip_charidx=226.0;
     } else
 
-    if(time<44.16666666666667140362) {
-        partnum=NAMEDROP;
-        charidx_frac=(time-NAMEDROP_START)*4.00000000000000000000;
-        first_charidx=224.0;
-        clip_charidx=244.0;
+    if(time<45.16666666666666429819) {
+        partnum=NAMEUS;
+        charidx_frac=(time-NAMEUS_START)*4.00000000000000000000;
+        first_charidx=230.0;
+        clip_charidx=250.0;
     } else
 
-    if(time<55.00000000000000710543) {
-        partnum=GREETZ;
-        charidx_frac=(time-GREETZ_START)*6.00000000000000000000;
-        first_charidx=244.0;
-        clip_charidx=305.0;
+    if(time<56.00000000000000000000) {
+        partnum=GREET;
+        charidx_frac=(time-GREET_START)*6.00000000000000000000;
+        first_charidx=250.0;
+        clip_charidx=311.0;
     } else
 
-    if(time<65.16666666666667140362) {
+    if(time<66.16666666666667140362) {
         partnum=CREDZ;
         charidx_frac=(time-CREDZ_START)*6.00000000000000000000;
-        first_charidx=309.0;
-        clip_charidx=366.0;
+        first_charidx=315.0;
+        clip_charidx=372.0;
     } else
 
-    if(time<70.66666666666667140362) {
-        partnum=LASTWORD;
-        charidx_frac=(time-LASTWORD_START)*6.00000000000000000000;
-        first_charidx=370.0;
-        clip_charidx=399.0;
+    if(time<71.66666666666667140362) {
+        partnum=LAST1;
+        charidx_frac=(time-LAST1_START)*6.00000000000000000000;
+        first_charidx=376.0;
+        clip_charidx=405.0;
     } else
 
-    if(time<73.66666666666667140362) {
-        partnum=NCPS;
-        charidx_frac=(time-NCPS_START)*4.00000000000000000000;
-        first_charidx=403.0;
-        clip_charidx=411.0;
+    if(time<74.66666666666667140362) {
+        partnum=NCPS1;
+        charidx_frac=(time-NCPS1_START)*4.00000000000000000000;
+        first_charidx=409.0;
+        clip_charidx=417.0;
     } else
 
-    if(time<76.66666666666667140362) {
-        partnum=YEAR;
-        charidx_frac=(time-YEAR_START)*4.00000000000000000000;
-        first_charidx=415.0;
-        clip_charidx=423.0;
+    if(time<77.66666666666667140362) {
+        partnum=YEAR1;
+        charidx_frac=(time-YEAR1_START)*4.00000000000000000000;
+        first_charidx=421.0;
+        clip_charidx=429.0;
     } else
 
-    if(time<76.91666666666667140362) {
+    if(time<77.91666666666667140362) {
         partnum=ENDPART;
         charidx_frac=(time-ENDPART_START)*4.00000000000000000000;
-        first_charidx=427.0;
-        clip_charidx=427.0;
+        first_charidx=433.0;
+        clip_charidx=433.0;
     } else
 
     {
@@ -377,200 +382,202 @@ vec4 get_story(in float time)
 } //get_story
 
 vec4 get_seg_vec4(float vecidx) {
-    if(vecidx>=53.0){
-        if(vecidx>=80.0){
-            if(vecidx>=93.0){
-                if(vecidx>=100.0){
-                    if(vecidx>=103.0){
-                        if(vecidx>=106.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=105.0) return vec4(235.0,72.0,251.0,0.0);
-                        if(vecidx>=104.0) return vec4(0.0,0.0,0.0,185.0);
-                        if(vecidx>=103.0) return vec4(0.0,0.0,0.0,0.0);
+    if(vecidx>=54.0){
+        if(vecidx>=81.0){
+            if(vecidx>=95.0){
+                if(vecidx>=102.0){
+                    if(vecidx>=105.0){
+                        if(vecidx>=108.0) return vec4(0.0,0.0,0.0,0.0);
+                        if(vecidx>=107.0) return vec4(251.0,0.0,0.0,0.0);
+                        if(vecidx>=106.0) return vec4(0.0,185.0,235.0,72.0);
+                        if(vecidx>=105.0) return vec4(0.0,0.0,0.0,0.0);
                     }else{
-                        if(vecidx>=102.0) return vec4(163.0,59.0,211.0,0.0);
-                        if(vecidx>=101.0) return vec4(0.0,0.0,0.0,107.0);
-                        if(vecidx>=100.0) return vec4(0.0,0.0,0.0,0.0);
+                        if(vecidx>=104.0) return vec4(211.0,0.0,0.0,0.0);
+                        if(vecidx>=103.0) return vec4(0.0,107.0,163.0,59.0);
+                        if(vecidx>=102.0) return vec4(0.0,0.0,0.0,0.0);
                     }
                 }else{
-                    if(vecidx>=96.0){
-                        if(vecidx>=99.0) return vec4(21.0,248.0,187.0,0.0);
-                        if(vecidx>=98.0) return vec4(187.0,3.0,0.0,211.0);
-                        if(vecidx>=97.0) return vec4(0.0,27.0,178.0,114.0);
-                        if(vecidx>=96.0) return vec4(0.0,178.0,114.0,187.0);
+                    if(vecidx>=98.0){
+                        if(vecidx>=101.0) return vec4(187.0,0.0,0.0,0.0);
+                        if(vecidx>=100.0) return vec4(0.0,211.0,21.0,248.0);
+                        if(vecidx>=99.0) return vec4(178.0,114.0,187.0,3.0);
+                        if(vecidx>=98.0) return vec4(114.0,187.0,0.0,27.0);
                     }else{
-                        if(vecidx>=95.0) return vec4(26.0,0.0,27.0,11.0);
-                        if(vecidx>=94.0) return vec4(187.0,0.0,218.0,27.0);
-                        if(vecidx>=93.0) return vec4(0.0,0.0,211.0,187.0);
+                        if(vecidx>=97.0) return vec4(27.0,11.0,0.0,178.0);
+                        if(vecidx>=96.0) return vec4(218.0,27.0,26.0,0.0);
+                        if(vecidx>=95.0) return vec4(211.0,187.0,187.0,0.0);
                     }
                 }
             }else{
-                if(vecidx>=86.0){
-                    if(vecidx>=89.0){
-                        if(vecidx>=92.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=91.0) return vec4(219.0,114.0,0.0,0.0);
-                        if(vecidx>=90.0) return vec4(187.0,11.0,27.0,26.0);
-                        if(vecidx>=89.0) return vec4(178.0,0.0,59.0,211.0);
+                if(vecidx>=88.0){
+                    if(vecidx>=91.0){
+                        if(vecidx>=94.0) return vec4(0.0,0.0,0.0,0.0);
+                        if(vecidx>=93.0) return vec4(0.0,0.0,0.0,0.0);
+                        if(vecidx>=92.0) return vec4(27.0,26.0,219.0,114.0);
+                        if(vecidx>=91.0) return vec4(59.0,211.0,187.0,11.0);
                     }else{
-                        if(vecidx>=88.0) return vec4(59.0,59.0,27.0,3.0);
-                        if(vecidx>=87.0) return vec4(20.0,0.0,211.0,26.0);
-                        if(vecidx>=86.0) return vec4(18.0,123.0,11.0,0.0);
+                        if(vecidx>=90.0) return vec4(27.0,3.0,178.0,0.0);
+                        if(vecidx>=89.0) return vec4(211.0,26.0,59.0,59.0);
+                        if(vecidx>=88.0) return vec4(11.0,0.0,20.0,0.0);
                     }
                 }else{
-                    if(vecidx>=83.0){
-                        if(vecidx>=85.0) return vec4(21.0,19.0,0.0,179.0);
-                        if(vecidx>=84.0) return vec4(0.0,15.0,26.0,211.0);
-                        if(vecidx>=83.0) return vec4(124.0,30.0,0.0,20.0);
+                    if(vecidx>=84.0){
+                        if(vecidx>=87.0) return vec4(0.0,179.0,18.0,123.0);
+                        if(vecidx>=86.0) return vec4(26.0,211.0,21.0,19.0);
+                        if(vecidx>=85.0) return vec4(0.0,20.0,0.0,15.0);
+                        if(vecidx>=84.0) return vec4(0.0,19.0,124.0,30.0);
                     }else{
-                        if(vecidx>=82.0) return vec4(248.0,187.0,0.0,19.0);
-                        if(vecidx>=81.0) return vec4(20.0,0.0,163.0,235.0);
-                        if(vecidx>=80.0) return vec4(0.0,16.0,72.0,0.0);
+                        if(vecidx>=83.0) return vec4(163.0,235.0,248.0,187.0);
+                        if(vecidx>=82.0) return vec4(72.0,0.0,20.0,0.0);
+                        if(vecidx>=81.0) return vec4(59.0,211.0,0.0,16.0);
                     }
                 }
             }
         }else{
-            if(vecidx>=66.0){
-                if(vecidx>=73.0){
-                    if(vecidx>=76.0){
-                        if(vecidx>=79.0) return vec4(107.0,163.0,59.0,211.0);
+            if(vecidx>=67.0){
+                if(vecidx>=74.0){
+                    if(vecidx>=77.0){
+                        if(vecidx>=80.0) return vec4(0.0,0.0,107.0,163.0);
+                        if(vecidx>=79.0) return vec4(0.0,0.0,0.0,0.0);
                         if(vecidx>=78.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=77.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=76.0) return vec4(258.0,0.0,0.0,0.0);
+                        if(vecidx>=77.0) return vec4(235.0,234.0,258.0,0.0);
                     }else{
-                        if(vecidx>=75.0) return vec4(0.0,218.0,235.0,234.0);
-                        if(vecidx>=74.0) return vec4(0.0,123.0,11.0,248.0);
-                        if(vecidx>=73.0) return vec4(59.0,235.0,162.0,111.0);
+                        if(vecidx>=76.0) return vec4(11.0,248.0,0.0,218.0);
+                        if(vecidx>=75.0) return vec4(162.0,111.0,0.0,123.0);
+                        if(vecidx>=74.0) return vec4(0.0,178.0,59.0,235.0);
                     }
                 }else{
-                    if(vecidx>=69.0){
-                        if(vecidx>=72.0) return vec4(187.0,178.0,0.0,178.0);
-                        if(vecidx>=71.0) return vec4(0.0,59.0,27.0,26.0);
-                        if(vecidx>=70.0) return vec4(0.0,107.0,163.0,187.0);
-                        if(vecidx>=69.0) return vec4(19.0,26.0,219.0,15.0);
+                    if(vecidx>=70.0){
+                        if(vecidx>=73.0) return vec4(27.0,26.0,187.0,178.0);
+                        if(vecidx>=72.0) return vec4(163.0,187.0,0.0,59.0);
+                        if(vecidx>=71.0) return vec4(219.0,15.0,0.0,107.0);
+                        if(vecidx>=70.0) return vec4(19.0,0.0,19.0,26.0);
                     }else{
-                        if(vecidx>=68.0) return vec4(26.0,19.0,19.0,0.0);
-                        if(vecidx>=67.0) return vec4(211.0,0.0,19.0,15.0);
-                        if(vecidx>=66.0) return vec4(51.0,0.0,242.0,35.0);
+                        if(vecidx>=69.0) return vec4(19.0,15.0,26.0,19.0);
+                        if(vecidx>=68.0) return vec4(242.0,35.0,211.0,0.0);
+                        if(vecidx>=67.0) return vec4(0.0,242.0,51.0,0.0);
                     }
                 }
             }else{
-                if(vecidx>=59.0){
-                    if(vecidx>=62.0){
-                        if(vecidx>=65.0) return vec4(178.0,27.0,0.0,242.0);
-                        if(vecidx>=64.0) return vec4(11.0,219.0,211.0,0.0);
-                        if(vecidx>=63.0) return vec4(187.0,187.0,178.0,21.0);
-                        if(vecidx>=62.0) return vec4(0.0,0.0,219.0,3.0);
+                if(vecidx>=60.0){
+                    if(vecidx>=63.0){
+                        if(vecidx>=66.0) return vec4(211.0,0.0,178.0,27.0);
+                        if(vecidx>=65.0) return vec4(178.0,21.0,11.0,219.0);
+                        if(vecidx>=64.0) return vec4(219.0,3.0,187.0,187.0);
+                        if(vecidx>=63.0) return vec4(0.0,0.0,0.0,0.0);
                     }else{
-                        if(vecidx>=61.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=60.0) return vec4(178.0,187.0,3.0,211.0);
-                        if(vecidx>=59.0) return vec4(27.0,59.0,27.0,211.0);
+                        if(vecidx>=62.0) return vec4(3.0,211.0,0.0,0.0);
+                        if(vecidx>=61.0) return vec4(27.0,211.0,178.0,187.0);
+                        if(vecidx>=60.0) return vec4(19.0,3.0,27.0,59.0);
                     }
                 }else{
-                    if(vecidx>=56.0){
-                        if(vecidx>=58.0) return vec4(107.0,187.0,19.0,3.0);
-                        if(vecidx>=57.0) return vec4(178.0,114.0,187.0,0.0);
-                        if(vecidx>=56.0) return vec4(0.0,0.0,0.0,0.0);
+                    if(vecidx>=57.0){
+                        if(vecidx>=59.0) return vec4(187.0,0.0,107.0,187.0);
+                        if(vecidx>=58.0) return vec4(0.0,0.0,178.0,114.0);
+                        if(vecidx>=57.0) return vec4(0.0,0.0,0.0,0.0);
                     }else{
-                        if(vecidx>=55.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=54.0) return vec4(200.0,27.0,21.0,11.0);
-                        if(vecidx>=53.0) return vec4(218.0,27.0,26.0,0.0);
+                        if(vecidx>=56.0) return vec4(21.0,11.0,0.0,0.0);
+                        if(vecidx>=55.0) return vec4(26.0,0.0,200.0,27.0);
+                        if(vecidx>=54.0) return vec4(32.0,0.0,218.0,27.0);
                     }
                 }
             }
         }
     }else{
-        if(vecidx>=26.0){
-            if(vecidx>=39.0){
-                if(vecidx>=46.0){
-                    if(vecidx>=49.0){
-                        if(vecidx>=52.0) return vec4(21.0,178.0,32.0,0.0);
-                        if(vecidx>=51.0) return vec4(211.0,26.0,242.0,15.0);
-                        if(vecidx>=50.0) return vec4(114.0,21.0,178.0,0.0);
-                        if(vecidx>=49.0) return vec4(218.0,27.0,26.0,0.0);
+        if(vecidx>=27.0){
+            if(vecidx>=40.0){
+                if(vecidx>=47.0){
+                    if(vecidx>=50.0){
+                        if(vecidx>=53.0) return vec4(242.0,15.0,21.0,178.0);
+                        if(vecidx>=52.0) return vec4(178.0,0.0,211.0,26.0);
+                        if(vecidx>=51.0) return vec4(26.0,0.0,114.0,21.0);
+                        if(vecidx>=50.0) return vec4(187.0,0.0,218.0,27.0);
                     }else{
-                        if(vecidx>=48.0) return vec4(11.0,19.0,187.0,0.0);
-                        if(vecidx>=47.0) return vec4(11.0,248.0,0.0,27.0);
-                        if(vecidx>=46.0) return vec4(256.0,256.0,256.0,123.0);
+                        if(vecidx>=49.0) return vec4(0.0,27.0,11.0,19.0);
+                        if(vecidx>=48.0) return vec4(256.0,123.0,11.0,248.0);
+                        if(vecidx>=47.0) return vec4(0.0,0.0,256.0,256.0);
                     }
                 }else{
-                    if(vecidx>=42.0){
-                        if(vecidx>=45.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=44.0) return vec4(211.0,256.0,256.0,256.0);
-                        if(vecidx>=43.0) return vec4(19.0,123.0,18.0,18.0);
-                        if(vecidx>=42.0) return vec4(3.0,187.0,11.0,0.0);
+                    if(vecidx>=43.0){
+                        if(vecidx>=46.0) return vec4(256.0,0.0,0.0,0.0);
+                        if(vecidx>=45.0) return vec4(18.0,211.0,256.0,256.0);
+                        if(vecidx>=44.0) return vec4(0.0,19.0,123.0,18.0);
+                        if(vecidx>=43.0) return vec4(21.0,3.0,187.0,11.0);
                     }else{
-                        if(vecidx>=41.0) return vec4(187.0,0.0,211.0,21.0);
-                        if(vecidx>=40.0) return vec4(256.0,256.0,178.0,114.0);
-                        if(vecidx>=39.0) return vec4(0.0,0.0,0.0,256.0);
+                        if(vecidx>=42.0) return vec4(114.0,187.0,0.0,211.0);
+                        if(vecidx>=41.0) return vec4(256.0,256.0,256.0,178.0);
+                        if(vecidx>=40.0) return vec4(0.0,0.0,0.0,0.0);
                     }
                 }
             }else{
-                if(vecidx>=32.0){
-                    if(vecidx>=35.0){
-                        if(vecidx>=38.0) return vec4(256.0,256.0,256.0,0.0);
-                        if(vecidx>=37.0) return vec4(211.0,248.0,27.0,15.0);
-                        if(vecidx>=36.0) return vec4(3.0,0.0,30.0,21.0);
-                        if(vecidx>=35.0) return vec4(0.0,218.0,27.0,26.0);
+                if(vecidx>=33.0){
+                    if(vecidx>=36.0){
+                        if(vecidx>=39.0) return vec4(256.0,256.0,256.0,0.0);
+                        if(vecidx>=38.0) return vec4(211.0,248.0,27.0,15.0);
+                        if(vecidx>=37.0) return vec4(3.0,0.0,30.0,21.0);
+                        if(vecidx>=36.0) return vec4(0.0,218.0,27.0,26.0);
                     }else{
-                        if(vecidx>=34.0) return vec4(187.0,187.0,248.0,211.0);
-                        if(vecidx>=33.0) return vec4(21.0,178.0,0.0,11.0);
-                        if(vecidx>=32.0) return vec4(242.0,26.0,178.0,0.0);
+                        if(vecidx>=35.0) return vec4(187.0,187.0,248.0,211.0);
+                        if(vecidx>=34.0) return vec4(21.0,178.0,0.0,11.0);
+                        if(vecidx>=33.0) return vec4(242.0,26.0,178.0,0.0);
                     }
                 }else{
-                    if(vecidx>=29.0){
-                        if(vecidx>=31.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=30.0) return vec4(91.0,73.0,90.0,256.0);
-                        if(vecidx>=29.0) return vec4(21.0,11.0,0.0,72.0);
+                    if(vecidx>=30.0){
+                        if(vecidx>=32.0) return vec4(0.0,0.0,0.0,0.0);
+                        if(vecidx>=31.0) return vec4(73.0,90.0,256.0,0.0);
+                        if(vecidx>=30.0) return vec4(11.0,0.0,72.0,91.0);
                     }else{
-                        if(vecidx>=28.0) return vec4(178.0,187.0,248.0,0.0);
-                        if(vecidx>=27.0) return vec4(26.0,59.0,248.0,123.0);
-                        if(vecidx>=26.0) return vec4(123.0,211.0,178.0,0.0);
+                        if(vecidx>=29.0) return vec4(187.0,248.0,0.0,21.0);
+                        if(vecidx>=28.0) return vec4(59.0,248.0,123.0,178.0);
+                        if(vecidx>=27.0) return vec4(211.0,178.0,0.0,26.0);
                     }
                 }
             }
         }else{
             if(vecidx>=13.0){
-                if(vecidx>=19.0){
-                    if(vecidx>=22.0){
-                        if(vecidx>=25.0) return vec4(123.0,248.0,0.0,18.0);
-                        if(vecidx>=24.0) return vec4(178.0,114.0,3.0,187.0);
-                        if(vecidx>=23.0) return vec4(3.0,26.0,15.0,0.0);
-                        if(vecidx>=22.0) return vec4(123.0,0.0,51.0,27.0);
+                if(vecidx>=20.0){
+                    if(vecidx>=23.0){
+                        if(vecidx>=26.0) return vec4(248.0,0.0,18.0,123.0);
+                        if(vecidx>=25.0) return vec4(114.0,3.0,187.0,123.0);
+                        if(vecidx>=24.0) return vec4(26.0,15.0,0.0,178.0);
+                        if(vecidx>=23.0) return vec4(0.0,51.0,27.0,3.0);
                     }else{
+                        if(vecidx>=22.0) return vec4(0.0,0.0,0.0,123.0);
                         if(vecidx>=21.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=20.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=19.0) return vec4(3.0,19.0,114.0,256.0);
+                        if(vecidx>=20.0) return vec4(114.0,256.0,0.0,0.0);
                     }
                 }else{
                     if(vecidx>=16.0){
-                        if(vecidx>=18.0) return vec4(0.0,211.0,187.0,123.0);
-                        if(vecidx>=17.0) return vec4(27.0,219.0,18.0,187.0);
-                        if(vecidx>=16.0) return vec4(178.0,0.0,219.0,27.0);
+                        if(vecidx>=19.0) return vec4(187.0,123.0,3.0,19.0);
+                        if(vecidx>=18.0) return vec4(18.0,187.0,0.0,211.0);
+                        if(vecidx>=17.0) return vec4(219.0,27.0,27.0,219.0);
+                        if(vecidx>=16.0) return vec4(187.0,11.0,178.0,0.0);
                     }else{
-                        if(vecidx>=15.0) return vec4(27.0,19.0,187.0,11.0);
-                        if(vecidx>=14.0) return vec4(0.0,21.0,11.0,11.0);
-                        if(vecidx>=13.0) return vec4(114.0,0.0,123.0,11.0);
+                        if(vecidx>=15.0) return vec4(11.0,11.0,27.0,19.0);
+                        if(vecidx>=14.0) return vec4(123.0,11.0,0.0,21.0);
+                        if(vecidx>=13.0) return vec4(21.0,178.0,114.0,0.0);
                     }
                 }
             }else{
                 if(vecidx>=6.0){
                     if(vecidx>=9.0){
-                        if(vecidx>=12.0) return vec4(0.0,30.0,21.0,178.0);
-                        if(vecidx>=11.0) return vec4(123.0,3.0,178.0,211.0);
-                        if(vecidx>=10.0) return vec4(178.0,0.0,211.0,178.0);
-                        if(vecidx>=9.0) return vec4(0.0,0.0,0.0,21.0);
+                        if(vecidx>=12.0) return vec4(178.0,211.0,0.0,30.0);
+                        if(vecidx>=11.0) return vec4(211.0,178.0,123.0,3.0);
+                        if(vecidx>=10.0) return vec4(0.0,21.0,178.0,0.0);
+                        if(vecidx>=9.0) return vec4(0.0,0.0,0.0,0.0);
                     }else{
                         if(vecidx>=8.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=7.0) return vec4(26.0,211.0,256.0,0.0);
-                        if(vecidx>=6.0) return vec4(0.0,27.0,51.0,0.0);
+                        if(vecidx>=7.0) return vec4(0.0,26.0,211.0,256.0);
+                        if(vecidx>=6.0) return vec4(187.0,0.0,27.0,51.0);
                     }
                 }else{
                     if(vecidx>=3.0){
-                        if(vecidx>=5.0) return vec4(0.0,27.0,11.0,187.0);
-                        if(vecidx>=4.0) return vec4(187.0,123.0,248.0,218.0);
-                        if(vecidx>=3.0) return vec4(0.0,123.0,18.0,3.0);
+                        if(vecidx>=5.0) return vec4(218.0,0.0,27.0,11.0);
+                        if(vecidx>=4.0) return vec4(3.0,187.0,123.0,248.0);
+                        if(vecidx>=3.0) return vec4(187.0,0.0,123.0,18.0);
                     }else{
-                        if(vecidx>=2.0) return vec4(0.0,123.0,3.0,187.0);
-                        if(vecidx>=1.0) return vec4(0.0,218.0,27.0,26.0);
+                        if(vecidx>=2.0) return vec4(26.0,0.0,123.0,3.0);
+                        if(vecidx>=1.0) return vec4(0.0,0.0,218.0,27.0);
                         if(vecidx>=0.0) return vec4(0.0,0.0,0.0,0.0);
                     }
                 }
@@ -580,7 +587,7 @@ vec4 get_seg_vec4(float vecidx) {
     return vec4(0.0);
 } //get_seg_vec4
 
-#define NUM_CHARS_IN_MESSAGE (428.0)
+#define NUM_CHARS_IN_MESSAGE (434.0)
 float get_seg_mask(float charidx)
 {
     if(charidx>=NUM_CHARS_IN_MESSAGE) return 0.0; //blank at the end
@@ -603,12 +610,12 @@ void do_cl_line3(in float partnum, in float charidx_frac, out vec3 camera_pos, o
 void do_cl_line4(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
 void do_cl_line5(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
 void do_cl_line6(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
-void do_cl_namedrop(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
-void do_cl_greetz(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
+void do_cl_nameus(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
+void do_cl_greet(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
 void do_cl_credz(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
-void do_cl_lastword(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
-void do_cl_ncps(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
-void do_cl_year(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
+void do_cl_last1(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
+void do_cl_ncps1(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
+void do_cl_year1(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
 void do_cl_endpart(in float partnum, in float charidx_frac, out vec3 camera_pos, out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg, out vec3 light_pos);
 
 void do_camera_light(in float partnum, in float charidx_frac,
@@ -616,30 +623,30 @@ void do_camera_light(in float partnum, in float charidx_frac,
                         out vec3 camera_look_at, out vec3 camera_up,
                         out float fovy_deg, out vec3 light_pos)
 {   // Camera and light dispatcher
-    if(partnum>=NAMEDROP) {
+    if(partnum>=NAMEUS) {
 
-        if(partnum==NAMEDROP) {
-            do_cl_namedrop(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
+        if(partnum==NAMEUS) {
+            do_cl_nameus(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
         } else
 
-        if(partnum==GREETZ) {
-            do_cl_greetz(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
+        if(partnum==GREET) {
+            do_cl_greet(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
         } else
 
         if(partnum==CREDZ) {
             do_cl_credz(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
         } else
 
-        if(partnum==LASTWORD) {
-            do_cl_lastword(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
+        if(partnum==LAST1) {
+            do_cl_last1(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
         } else
 
-        if(partnum==NCPS) {
-            do_cl_ncps(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
+        if(partnum==NCPS1) {
+            do_cl_ncps1(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
         } else
 
-        if(partnum==YEAR) {
-            do_cl_year(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
+        if(partnum==YEAR1) {
+            do_cl_year1(partnum,charidx_frac,camera_pos,camera_look_at,camera_up,fovy_deg,light_pos);
         } else
 
         if(partnum==ENDPART) {
@@ -1436,9 +1443,9 @@ void do_cl_line5(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 c
 
 void do_cl_line6(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
 
-void do_cl_namedrop(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
+void do_cl_nameus(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
 
-void do_cl_greetz(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
+void do_cl_greet(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
 
 
 void do_cl_credz(in float partnum, in float charidx_frac, out vec3 camera_pos,
@@ -1454,11 +1461,11 @@ void do_cl_credz(in float partnum, in float charidx_frac, out vec3 camera_pos,
     light_pos.y += 4.0 * sin(charidx_frac);
 } //do_cl_main
 
-void do_cl_lastword(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
+void do_cl_last1(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
 
-void do_cl_ncps(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
+void do_cl_ncps1(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
 
-void do_cl_year(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
+void do_cl_year1(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
 
 void do_cl_endpart(in float pn, in float cf, out vec3 cp, out vec3 cla, out vec3 cu, out float fd, out vec3 lp) { do_cl_main(pn, cf, cp, cla, cu, fd, lp); }
 
@@ -1632,21 +1639,9 @@ bool do_voxel_logo(
 
 } // do_voxel_logo
 
-// }}}1
-
-// MAIN ///////////////////////////////////////////////
-// {{{1
-
-void mainImage( out vec4 fragColor, in vec2 fragCoord )
+void renderItAll( in float the_time, in vec2 uv,
+                    out vec4 fragColor, in vec2 fragCoord )
 {
-    // Init
-    float the_time = iTime + START_OFS_SEC; //0.5*mod(iGlobalTime, 16.0)+S_PLAIN_START;
-    //the_time += (CREDZ_START - 2.0); //DEBUG
-
-    vec2 uv = fragCoord.xy/iResolution.xy;
-
-
-    // BufA: render all
     init_charset();
 
     // --- Story ---
@@ -1906,6 +1901,26 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
     } else {                    // no hit - just use diffuse_matl
         fragColor = vec4(diffuse_matl, 1.0);
     }
+} //renderItAll
+
+// }}}1
+
+// MAIN ///////////////////////////////////////////////
+// {{{1
+
+void mainImage( out vec4 fragColor, in vec2 fragCoord )
+{
+    // Init
+    float the_time = iTime + START_OFS_SEC; //0.5*mod(iGlobalTime, 16.0)+S_PLAIN_START;
+    //the_time += (CREDZ_START - 2.0); //DEBUG
+
+    vec2 uv = fragCoord.xy/iResolution.xy;
+
+
+
+
+    // BufA: render all
+    renderItAll(the_time, uv, fragColor, fragCoord);
 
 
 } //mainImage
