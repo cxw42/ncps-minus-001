@@ -10,7 +10,7 @@
 
 
 
-//music.frag.inc: Music parameters.
+//music.frag.inc: Music parameters and other common foo ##########
 
 
 
@@ -31,6 +31,12 @@
 // DEBUG: where in the demo you want to start.
 #define START_OFS_SEC 0.00000000000000000000
 
+// Utils //////////////////////////////////////////////////////////////////
+float rand(float n){    // http://shadertoy.wikia.com/wiki/Noise
+    return fract(cos(n*89.42)*343.42);
+}
+//################################################################
+
 
 
 
@@ -48,6 +54,12 @@ precision highp float;  //vectors and matrices.
 #define ARC_DEAD_RADIUS (10.0)
     // Radial dead zone around ARC_CENTER
 
+// Fixed text grid used for do_hey()
+#define HEY_X_CELLS (9.0)
+#define HEY_Y_CELLS (3.0)
+#define HEY_Y_VOFS (0.5)
+
+// How main samples from BUFA
 
     
 
@@ -139,7 +151,6 @@ precision highp float;  //vectors and matrices.
 
 
 // }}}1
-
 
 // CHARSET FOR WORLD-COORDINATE LETTERS ///////////////
 // {{{1
@@ -265,7 +276,7 @@ void init_charset()
 #define YEAR1 (12.0)
 #define YEAR1_START (74.66666666666667140362)
 #define ENDPART (13.0)
-#define ENDPART_START (77.66666666666667140362)
+#define ENDPART_START (84.66666666666667140362)
 
 vec4 get_story(in float time)
 {   //returns vec4(partnum, charidx_frac, first_charidx, clip_charidx)
@@ -352,23 +363,23 @@ vec4 get_story(in float time)
 
     if(time<74.66666666666667140362) {
         partnum=NCPS1;
-        charidx_frac=(time-NCPS1_START)*4.00000000000000000000;
+        charidx_frac=(time-NCPS1_START)*3.00000000000000000000;
         first_charidx=409.0;
         clip_charidx=417.0;
     } else
 
-    if(time<77.66666666666667140362) {
+    if(time<84.66666666666667140362) {
         partnum=YEAR1;
-        charidx_frac=(time-YEAR1_START)*4.00000000000000000000;
-        first_charidx=421.0;
-        clip_charidx=429.0;
+        charidx_frac=(time-YEAR1_START)*0.90000000000000002220;
+        first_charidx=418.0;
+        clip_charidx=426.0;
     } else
 
-    if(time<77.91666666666667140362) {
+    if(time<1084.66666666666674245789) {
         partnum=ENDPART;
-        charidx_frac=(time-ENDPART_START)*4.00000000000000000000;
-        first_charidx=433.0;
-        clip_charidx=433.0;
+        charidx_frac=(time-ENDPART_START)*0.00100000000000000002;
+        first_charidx=427.0;
+        clip_charidx=427.0;
     } else
 
     {
@@ -382,173 +393,171 @@ vec4 get_story(in float time)
 } //get_story
 
 vec4 get_seg_vec4(float vecidx) {
-    if(vecidx>=54.0){
-        if(vecidx>=81.0){
-            if(vecidx>=95.0){
-                if(vecidx>=102.0){
-                    if(vecidx>=105.0){
-                        if(vecidx>=108.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=107.0) return vec4(251.0,0.0,0.0,0.0);
-                        if(vecidx>=106.0) return vec4(0.0,185.0,235.0,72.0);
-                        if(vecidx>=105.0) return vec4(0.0,0.0,0.0,0.0);
-                    }else{
+    if(vecidx>=53.0){
+        if(vecidx>=80.0){
+            if(vecidx>=93.0){
+                if(vecidx>=100.0){
+                    if(vecidx>=103.0){
+                        if(vecidx>=106.0) return vec4(72.0,251.0,0.0,0.0);
+                        if(vecidx>=105.0) return vec4(0.0,0.0,185.0,235.0);
                         if(vecidx>=104.0) return vec4(211.0,0.0,0.0,0.0);
                         if(vecidx>=103.0) return vec4(0.0,107.0,163.0,59.0);
+                    }else{
                         if(vecidx>=102.0) return vec4(0.0,0.0,0.0,0.0);
-                    }
-                }else{
-                    if(vecidx>=98.0){
                         if(vecidx>=101.0) return vec4(187.0,0.0,0.0,0.0);
                         if(vecidx>=100.0) return vec4(0.0,211.0,21.0,248.0);
+                    }
+                }else{
+                    if(vecidx>=96.0){
                         if(vecidx>=99.0) return vec4(178.0,114.0,187.0,3.0);
                         if(vecidx>=98.0) return vec4(114.0,187.0,0.0,27.0);
-                    }else{
                         if(vecidx>=97.0) return vec4(27.0,11.0,0.0,178.0);
                         if(vecidx>=96.0) return vec4(218.0,27.0,26.0,0.0);
+                    }else{
                         if(vecidx>=95.0) return vec4(211.0,187.0,187.0,0.0);
+                        if(vecidx>=94.0) return vec4(0.0,0.0,0.0,0.0);
+                        if(vecidx>=93.0) return vec4(0.0,0.0,0.0,0.0);
                     }
                 }
             }else{
-                if(vecidx>=88.0){
-                    if(vecidx>=91.0){
-                        if(vecidx>=94.0) return vec4(0.0,0.0,0.0,0.0);
-                        if(vecidx>=93.0) return vec4(0.0,0.0,0.0,0.0);
+                if(vecidx>=86.0){
+                    if(vecidx>=89.0){
                         if(vecidx>=92.0) return vec4(27.0,26.0,219.0,114.0);
                         if(vecidx>=91.0) return vec4(59.0,211.0,187.0,11.0);
-                    }else{
                         if(vecidx>=90.0) return vec4(27.0,3.0,178.0,0.0);
                         if(vecidx>=89.0) return vec4(211.0,26.0,59.0,59.0);
+                    }else{
                         if(vecidx>=88.0) return vec4(11.0,0.0,20.0,0.0);
-                    }
-                }else{
-                    if(vecidx>=84.0){
                         if(vecidx>=87.0) return vec4(0.0,179.0,18.0,123.0);
                         if(vecidx>=86.0) return vec4(26.0,211.0,21.0,19.0);
+                    }
+                }else{
+                    if(vecidx>=83.0){
                         if(vecidx>=85.0) return vec4(0.0,20.0,0.0,15.0);
                         if(vecidx>=84.0) return vec4(0.0,19.0,124.0,30.0);
-                    }else{
                         if(vecidx>=83.0) return vec4(163.0,235.0,248.0,187.0);
+                    }else{
                         if(vecidx>=82.0) return vec4(72.0,0.0,20.0,0.0);
                         if(vecidx>=81.0) return vec4(59.0,211.0,0.0,16.0);
+                        if(vecidx>=80.0) return vec4(0.0,0.0,107.0,163.0);
                     }
                 }
             }
         }else{
-            if(vecidx>=67.0){
-                if(vecidx>=74.0){
-                    if(vecidx>=77.0){
-                        if(vecidx>=80.0) return vec4(0.0,0.0,107.0,163.0);
+            if(vecidx>=66.0){
+                if(vecidx>=73.0){
+                    if(vecidx>=76.0){
                         if(vecidx>=79.0) return vec4(0.0,0.0,0.0,0.0);
                         if(vecidx>=78.0) return vec4(0.0,0.0,0.0,0.0);
                         if(vecidx>=77.0) return vec4(235.0,234.0,258.0,0.0);
-                    }else{
                         if(vecidx>=76.0) return vec4(11.0,248.0,0.0,218.0);
+                    }else{
                         if(vecidx>=75.0) return vec4(162.0,111.0,0.0,123.0);
                         if(vecidx>=74.0) return vec4(0.0,178.0,59.0,235.0);
+                        if(vecidx>=73.0) return vec4(27.0,26.0,187.0,178.0);
                     }
                 }else{
-                    if(vecidx>=70.0){
-                        if(vecidx>=73.0) return vec4(27.0,26.0,187.0,178.0);
+                    if(vecidx>=69.0){
                         if(vecidx>=72.0) return vec4(163.0,187.0,0.0,59.0);
                         if(vecidx>=71.0) return vec4(219.0,15.0,0.0,107.0);
                         if(vecidx>=70.0) return vec4(19.0,0.0,19.0,26.0);
-                    }else{
                         if(vecidx>=69.0) return vec4(19.0,15.0,26.0,19.0);
+                    }else{
                         if(vecidx>=68.0) return vec4(242.0,35.0,211.0,0.0);
                         if(vecidx>=67.0) return vec4(0.0,242.0,51.0,0.0);
+                        if(vecidx>=66.0) return vec4(211.0,0.0,178.0,27.0);
                     }
                 }
             }else{
-                if(vecidx>=60.0){
-                    if(vecidx>=63.0){
-                        if(vecidx>=66.0) return vec4(211.0,0.0,178.0,27.0);
+                if(vecidx>=59.0){
+                    if(vecidx>=62.0){
                         if(vecidx>=65.0) return vec4(178.0,21.0,11.0,219.0);
                         if(vecidx>=64.0) return vec4(219.0,3.0,187.0,187.0);
                         if(vecidx>=63.0) return vec4(0.0,0.0,0.0,0.0);
-                    }else{
                         if(vecidx>=62.0) return vec4(3.0,211.0,0.0,0.0);
+                    }else{
                         if(vecidx>=61.0) return vec4(27.0,211.0,178.0,187.0);
                         if(vecidx>=60.0) return vec4(19.0,3.0,27.0,59.0);
+                        if(vecidx>=59.0) return vec4(187.0,0.0,107.0,187.0);
                     }
                 }else{
-                    if(vecidx>=57.0){
-                        if(vecidx>=59.0) return vec4(187.0,0.0,107.0,187.0);
+                    if(vecidx>=56.0){
                         if(vecidx>=58.0) return vec4(0.0,0.0,178.0,114.0);
                         if(vecidx>=57.0) return vec4(0.0,0.0,0.0,0.0);
-                    }else{
                         if(vecidx>=56.0) return vec4(21.0,11.0,0.0,0.0);
+                    }else{
                         if(vecidx>=55.0) return vec4(26.0,0.0,200.0,27.0);
                         if(vecidx>=54.0) return vec4(32.0,0.0,218.0,27.0);
+                        if(vecidx>=53.0) return vec4(242.0,15.0,21.0,178.0);
                     }
                 }
             }
         }
     }else{
-        if(vecidx>=27.0){
-            if(vecidx>=40.0){
-                if(vecidx>=47.0){
-                    if(vecidx>=50.0){
-                        if(vecidx>=53.0) return vec4(242.0,15.0,21.0,178.0);
+        if(vecidx>=26.0){
+            if(vecidx>=39.0){
+                if(vecidx>=46.0){
+                    if(vecidx>=49.0){
                         if(vecidx>=52.0) return vec4(178.0,0.0,211.0,26.0);
                         if(vecidx>=51.0) return vec4(26.0,0.0,114.0,21.0);
                         if(vecidx>=50.0) return vec4(187.0,0.0,218.0,27.0);
-                    }else{
                         if(vecidx>=49.0) return vec4(0.0,27.0,11.0,19.0);
+                    }else{
                         if(vecidx>=48.0) return vec4(256.0,123.0,11.0,248.0);
                         if(vecidx>=47.0) return vec4(0.0,0.0,256.0,256.0);
+                        if(vecidx>=46.0) return vec4(256.0,0.0,0.0,0.0);
                     }
                 }else{
-                    if(vecidx>=43.0){
-                        if(vecidx>=46.0) return vec4(256.0,0.0,0.0,0.0);
+                    if(vecidx>=42.0){
                         if(vecidx>=45.0) return vec4(18.0,211.0,256.0,256.0);
                         if(vecidx>=44.0) return vec4(0.0,19.0,123.0,18.0);
                         if(vecidx>=43.0) return vec4(21.0,3.0,187.0,11.0);
-                    }else{
                         if(vecidx>=42.0) return vec4(114.0,187.0,0.0,211.0);
+                    }else{
                         if(vecidx>=41.0) return vec4(256.0,256.0,256.0,178.0);
                         if(vecidx>=40.0) return vec4(0.0,0.0,0.0,0.0);
+                        if(vecidx>=39.0) return vec4(256.0,256.0,256.0,0.0);
                     }
                 }
             }else{
-                if(vecidx>=33.0){
-                    if(vecidx>=36.0){
-                        if(vecidx>=39.0) return vec4(256.0,256.0,256.0,0.0);
+                if(vecidx>=32.0){
+                    if(vecidx>=35.0){
                         if(vecidx>=38.0) return vec4(211.0,248.0,27.0,15.0);
                         if(vecidx>=37.0) return vec4(3.0,0.0,30.0,21.0);
                         if(vecidx>=36.0) return vec4(0.0,218.0,27.0,26.0);
-                    }else{
                         if(vecidx>=35.0) return vec4(187.0,187.0,248.0,211.0);
+                    }else{
                         if(vecidx>=34.0) return vec4(21.0,178.0,0.0,11.0);
                         if(vecidx>=33.0) return vec4(242.0,26.0,178.0,0.0);
+                        if(vecidx>=32.0) return vec4(0.0,0.0,0.0,0.0);
                     }
                 }else{
-                    if(vecidx>=30.0){
-                        if(vecidx>=32.0) return vec4(0.0,0.0,0.0,0.0);
+                    if(vecidx>=29.0){
                         if(vecidx>=31.0) return vec4(73.0,90.0,256.0,0.0);
                         if(vecidx>=30.0) return vec4(11.0,0.0,72.0,91.0);
-                    }else{
                         if(vecidx>=29.0) return vec4(187.0,248.0,0.0,21.0);
+                    }else{
                         if(vecidx>=28.0) return vec4(59.0,248.0,123.0,178.0);
                         if(vecidx>=27.0) return vec4(211.0,178.0,0.0,26.0);
+                        if(vecidx>=26.0) return vec4(248.0,0.0,18.0,123.0);
                     }
                 }
             }
         }else{
             if(vecidx>=13.0){
-                if(vecidx>=20.0){
-                    if(vecidx>=23.0){
-                        if(vecidx>=26.0) return vec4(248.0,0.0,18.0,123.0);
+                if(vecidx>=19.0){
+                    if(vecidx>=22.0){
                         if(vecidx>=25.0) return vec4(114.0,3.0,187.0,123.0);
                         if(vecidx>=24.0) return vec4(26.0,15.0,0.0,178.0);
                         if(vecidx>=23.0) return vec4(0.0,51.0,27.0,3.0);
-                    }else{
                         if(vecidx>=22.0) return vec4(0.0,0.0,0.0,123.0);
+                    }else{
                         if(vecidx>=21.0) return vec4(0.0,0.0,0.0,0.0);
                         if(vecidx>=20.0) return vec4(114.0,256.0,0.0,0.0);
+                        if(vecidx>=19.0) return vec4(187.0,123.0,3.0,19.0);
                     }
                 }else{
                     if(vecidx>=16.0){
-                        if(vecidx>=19.0) return vec4(187.0,123.0,3.0,19.0);
                         if(vecidx>=18.0) return vec4(18.0,187.0,0.0,211.0);
                         if(vecidx>=17.0) return vec4(219.0,27.0,27.0,219.0);
                         if(vecidx>=16.0) return vec4(187.0,11.0,178.0,0.0);
@@ -587,7 +596,7 @@ vec4 get_seg_vec4(float vecidx) {
     return vec4(0.0);
 } //get_seg_vec4
 
-#define NUM_CHARS_IN_MESSAGE (434.0)
+#define NUM_CHARS_IN_MESSAGE (428.0)
 float get_seg_mask(float charidx)
 {
     if(charidx>=NUM_CHARS_IN_MESSAGE) return 0.0; //blank at the end
@@ -700,6 +709,9 @@ void do_camera_light(in float partnum, in float charidx_frac,
     }
 } //do_camera_light
 
+#define NCPS1_REALSTART (413.00000000000000000000)
+#define YEAR1_REALSTART (422.00000000000000000000)
+#define YEAR1_CLIPCHARIDX (430.00000000000000000000)
 
 
 // UTIL ///////////////////////////////////////////////
@@ -1543,27 +1555,57 @@ vec3 hack_camera(vec3 camera_pos)
 // ARTISTRY ///////////////////////////////////////////
 // {{{1
 
-//void do_hey(in float partnum, in vec2 charpos, in float clip_charidx,
-//            out vec3 diffuse_matl)
-//{
-//    vec2 pos;
-//    diffuse_matl = vec3(0.0);
-//
-//    //"Hey"
-//    pos = charpos - vec2(0.0, 1.0*GRID_VPITCH); // move up one line
-//    if(is_in_zzero_message(pos, HEY_REALSTART+4.0, GRID_PITCH*5.0, clip_charidx)) {
-//        diffuse_matl = vec3(1.0, 0.0, 0.0);
-//        return;
-//    }
-//
-//    pos = charpos; // - vec2(0.0, 0.0*GRID_VPITCH);
-//    if( (partnum==FALKEN) &&
-//        is_in_zzero_message(pos, FALKEN_REALSTART+4.0, GRID_PITCH*5.0, clip_charidx)) {
-//        diffuse_matl = vec3(1.0, 1.0, 1.0);
-//        return;
-//    }
-//} //do_hey
-//
+void do_hey(in float the_time, in vec2 charpos, in float clip_charidx,
+            out vec3 diffuse_matl)
+{
+    vec2 pos;
+    diffuse_matl = vec3(0.0);
+    vec2 text_origin = vec2(GRID_PITCH * (HEY_X_CELLS - 4.0 - 1.0), 0.0);
+        // Multiply by GRID_PITCH ecause text_origin is in logical units,
+        // not grid cells.
+        // We have four characters, so leave four spaces, plus one at the
+        // right for a margin.
+
+    // Flicker minimum - starts at 1 (no flicker); gradually drops to 0.2.
+    float flicker_depth =
+            1.0 - 0.8 * smoothstep(YEAR1_START, YEAR1_START+5.0, the_time);
+
+    float global_fadeout =
+            smoothstep(NCPS1_START, NCPS1_START+2.0, the_time) *
+            (1.0 - smoothstep(ENDPART_START - 3.0, ENDPART_START, the_time));
+
+    //NCPS
+    pos = charpos - vec2(0.0, 1.0*GRID_VPITCH); // move up one line
+    if(is_in_basic_message(pos, NCPS1_REALSTART, clip_charidx, text_origin)) {
+        diffuse_matl = vec3(1.0,0.27058823529411762943,0.0);
+            // orangered from
+            // https://www.rapidtables.com/web/color/orange-color.html
+
+        // Fuzz the logo randomly for a flickery effect
+        if(rand(the_time * 0.01) > 0.7) {
+            diffuse_matl *= clamp(rand(the_time*0.2), flicker_depth, 1.0);
+        }
+        diffuse_matl *= global_fadeout;
+        return;
+    }
+
+    // 2018
+    pos = charpos; // - vec2(0.0, 0.0*GRID_VPITCH);
+    if( is_in_basic_message(pos, YEAR1_REALSTART, clip_charidx, text_origin)) {
+        diffuse_matl = vec3(0.54117647058823525885,0.02745098039215686236,0.02745098039215686236);
+            // blood red from http://www.colourlovers.com/color/8A0707/Blood_red
+
+        // mul by PI just to shift it.  Multiplicative rather than additive
+        // because if it's additive, whatever happens to NCPS happens to
+        // 2018 shortly after that.
+        if(rand(the_time * 0.01 * PI) > 0.7) {
+            diffuse_matl *= clamp(rand(the_time*0.2 * PI), flicker_depth, 1.0);
+        }
+        diffuse_matl *= global_fadeout;
+        return;
+    }
+} //do_hey
+
 //void color_xport(in vec2 wpt, in vec2 uvpt, in float dt,
 //                out vec3 ambient_matl, out vec3 diffuse_matl,
 //                out float shininess)
@@ -1639,13 +1681,12 @@ bool do_voxel_logo(
 
 } // do_voxel_logo
 
-void renderItAll( in float the_time, in vec2 uv,
+void renderItAll( in vec4 story, in float the_time, in vec2 uv,
                     out vec4 fragColor, in vec2 fragCoord )
 {
     init_charset();
 
     // --- Story ---
-    vec4 story = get_story(the_time);
     float partnum=story[0], charidx_frac=story[1];
     float first_charidx=story[2], clip_charidx=story[3];
 
@@ -1690,93 +1731,28 @@ void renderItAll( in float the_time, in vec2 uv,
     float shininess = 4.0;  //Phong shininess
     bool did_hit = false;   //if not did_hit, just use _diffuse_.
 
-//    if(partnum == LOADING) {
-//        // Are we in the message?
-//        
-//            // Grid of character cells
-//
-//        vec3 hitlocn = HitZZero(camera_pos, rayend);
-//            // hitlocn is where it hits z=0, where the letters are
-//
-//        // Size and move the letters
-//        hitlocn.xy *= vec2( 5.00000000000000000000, 3.00000000000000000000);
-//        hitlocn.xy += vec2( -15.00000000000000000000, 24.00000000000000000000);
-//        did_hit = is_in_basic_message(hitlocn.xy, first_charidx, clip_charidx);
-//
-//        if(did_hit) {
-//            float dt = mod(the_time * 0.2, 1.0);
-//            diffuse_matl = hsv2rgb(vec3(
-//                mod(the_time, 1.0),
-//                1.0,
-//                smoothstep(0.0, 0.5, dt) * (1.0-smoothstep(0.5, 1.0, dt))
-//            ));
-//            did_hit = false;    // only use diffuse_matl
-//        } else {    // not in the text
-//            // GLSL Sandbox default, tweaked slightly
-//            float color = 0.0;
-//            float rotation = mod(LOADING_FREQ*the_time, TWO_PI);
-//            mat2 rot = mat2(cos(rotation), sin(rotation), -sin(rotation), cos(rotation));
-//            vec2 position = rot * uv;
-//            color += sin( position.x * cos( the_time / 15.0 ) * 80.0 ) + cos( position.y * cos( the_time / 15.0 ) * 10.0 );
-//            color += sin( position.y * sin( the_time / 10.0 ) * 40.0 ) + cos( position.x * sin( the_time / 25.0 ) * 40.0 );
-//            color += sin( position.x * sin( the_time / 5.0 ) * 10.0 ) + sin( position.y * sin( the_time / 35.0 ) * 80.0 );
-//            color *= sin( the_time / 10.0 ) * 0.5;
-//
-//            diffuse_matl = vec3( color, color * 0.5, sin( color + the_time / 3.0 ) * 0.75 );
-//        } //endif in text else
-//
-//        diffuse_matl *= (1.0-smoothstep(NOP_START-2.0, NOP_START, the_time));
-//            // fade out gently
-//
-//    } else if( (partnum == NOP) ||
-    if ((partnum == BLANK) || (partnum == ENDPART)) {    // black screens
+    if ((partnum == BLANK) || (partnum == ENDPART) ) {    // black screens
         diffuse_matl = vec3(0.0);
+    } else
 
-    }
-//    else if( (partnum == HEY) || (partnum == FALKEN) ) {  // Static text
-//        // Straight 2d
-//        // Grid for this part is 9 chars across and 3 high,
-//        // offset by half a character vertically.
-//        vec2 charpos = uv * vec2(9.0,3.0);
-//            //now charpos is 0..8 horz and 0..3 vert
-//        charpos.y -= 0.5;    // now -0.5..2.5 vert are on screen
-//        charpos *= vec2(GRID_PITCH, GRID_VPITCH);
-//            // Now in coordinates of the segments
-//
-//        do_hey(partnum, charpos, clip_charidx, diffuse_matl);
-//            //did_hit stays false so we just use diffuse_matl.
-//
-//    } else if(partnum == XPORT) {                       // Beam me up
-//        diffuse_matl = vec3(0.0);
-//        vec3 hitlocn = HitZZero(camera_pos, rayend);
-//            // hitlocn is where it hits z=0, where the letters are
-//        did_hit = is_in_basic_message(hitlocn.xy, first_charidx, clip_charidx);
-//        if(did_hit) {
-//            color_xport(hitlocn.xy, uv, the_time - XPORT_START,
-//                ambient_matl, diffuse_matl, shininess);
-//            did_hit = false;    // only use diffuse_matl
-//            //diffuse_matl = vec3(0.0,1.0,0.0); did_hit = false; //DEBUG
-//        }
-//    } else if(partnum <= LINE2) {      // Basic scrollers, 2d
+    if( (partnum == NCPS1) || (partnum == YEAR1) ) {  // Static text
+        // Straight 2d
+        // Grid for this part is 9 chars across and 3 high,
+        // offset by half a character vertically.
+        vec2 charpos = uv * vec2(HEY_X_CELLS,HEY_Y_CELLS);
+            //now charpos is 0..8 horz and 0..3 vert
+        charpos.y -= HEY_Y_VOFS;    // now -0.5..2.5 vert are on screen
+        charpos *= vec2(GRID_PITCH, GRID_VPITCH);
+            // Now in coordinates of the segments
 
-//    else if((partnum == LOGOFADEIN) || (partnum == LOGOFADEOUT) ) {
-//        float voxel_hit_t;
-//        did_hit = do_voxel_logo(
-//            camera_pos, raydir_norm,
-//            VLOGO_ORIGIN,
-//            // Outputs
-//            wc_pixel, wc_normal, ambient_matl, diffuse_matl, shininess,
-//            voxel_hit_t
-//        );
-//
-//        float fade =
-//            smoothstep(LOGOFADEIN_START, INTRO_START, the_time) *
-//            (1.0 - smoothstep(LOGOFADEOUT_START, MAIN_START, the_time));
-//        ambient_matl *= fade;
-//        diffuse_matl *= fade;
-//    }
-//
-    else { // scrollers
+        do_hey( the_time, charpos,
+                YEAR1_CLIPCHARIDX,  //clip_charidx,
+                diffuse_matl);
+            //did_hit stays false so we just use diffuse_matl.
+
+    } else
+
+    { // scrollers
         bool did_hit_message=false, did_hit_voxel=false;
 
         // Message outputs
@@ -1816,18 +1792,6 @@ void renderItAll( in float the_time, in vec2 uv,
         did_hit_voxel = is_in_basic_message(
             vec2(uv.x, uv.y)*vec2(25.0, 14.0)+vec2(0.0, -2.0), first_charidx,
                             clip_charidx, text_origin.xy);
-
-//        // Also try the logo, during the intropart and on the right
-//        // half of the screen
-//        if((partnum == INTRO) && (uv.x>=0.5) ) {
-//            did_hit_voxel = do_voxel_logo(
-//                camera_pos, raydir_norm,
-//                VLOGO_ORIGIN,
-//                // Outputs
-//                vwc_pixel, vwc_normal, vambient_matl, vdiffuse_matl, vshininess,
-//                voxel_hit_t
-//            );
-//        } //endif trying the voxel
 
         if(did_hit_voxel) {
             did_hit_message = false;        // Real message wins
@@ -1876,18 +1840,6 @@ void renderItAll( in float the_time, in vec2 uv,
         }  // else diffuse is the default (0,0,0).
 
     }
-//    else {        // Basic scrollers, voxel
-//        diffuse_matl = vec3(0.0);
-//        vec3 voxel;
-//        did_hit =
-//            voxel_is_in_message(camera_pos, raydir_norm,
-//                                  charidx_frac, first_charidx, clip_charidx,
-//                                  voxel, wc_pixel, wc_normal);
-//        if(did_hit) {
-//            diffuse_matl = vec3(0.2, 0.3, 0.9);
-//            shininess = 20.0;
-//        }
-//    } //endif part switch
 
     // --- Lighting ---
     // Phong shading based on the Geometry section's output values
@@ -1912,15 +1864,18 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 {
     // Init
     float the_time = iTime + START_OFS_SEC; //0.5*mod(iGlobalTime, 16.0)+S_PLAIN_START;
-    //the_time += (CREDZ_START - 2.0); //DEBUG
+    the_time += (NCPS1_START - 2.0); //DEBUG
 
+    // Basic things we need
     vec2 uv = fragCoord.xy/iResolution.xy;
+    vec4 story = get_story(the_time);
+    float partnum = story[0];
 
 
 
 
     // BufA: render all
-    renderItAll(the_time, uv, fragColor, fragCoord);
+    renderItAll(story, the_time, uv, fragColor, fragCoord);
 
 
 } //mainImage

@@ -1,4 +1,4 @@
-//music.frag.inc: Music parameters.
+//music.frag.inc: Music parameters and other common foo ##########
 <?# Don't forget to update gen-gfx.py when you change this! ?>
 <? my $bpm = 116.0; my $startofs_beats = 0; #19; ?>
 
@@ -21,5 +21,11 @@
 
 // DEBUG: where in the demo you want to start.
 #define START_OFS_SEC <?= pf($startofs_beats * $spb) ?>
+
+// Utils //////////////////////////////////////////////////////////////////
+float rand(float n){    // http://shadertoy.wikia.com/wiki/Noise
+    return fract(cos(n*89.42)*343.42);
+}
+//################################################################
 
 <?# vi: set ts=4 sts=4 sw=4 et ai foldmethod=marker foldenable foldlevel=0 ft=glsl330: ?>

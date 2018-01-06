@@ -9,7 +9,9 @@ BPS = 116.0/60.0    # bpm.  Must match the shaders (music.frag.inc)
 # message_human is one line per part, each line being <description>/<timeval>/<text>
 # <description> should be suitable to be uppercased to be a constant.
 # <timeval> is how long the part lasts.
-# if <timeval>=0, nchars/rate is used.
+# if <timeval> == 0, the <rate> above is the rate, and the duration depends
+#   on the length of the text.
+# if <timeval> > 0, timeval is the duration; nchars/timeval is the scroll rate.
 # if <timeval> < 0, -timeval chars/sec. is the rate.
 # Part 0 is a no-op for 1 sec., same as the audio dead space.
 # In the text, '@' is a space that also marks the end of text to be displayed.
@@ -40,9 +42,9 @@ NameUs/0/    the Necroposters
 Greet/-6/      GreetIngs to bf bRs cmucc cvgm NCe pouet tpOLM and yOU!@@@@
 Credz/-6/       NCpS -1 ^ COde cxw ^ musIc Elan ^ Support psenough@@@@
 Last1/-6/    See you on the other sIde@@@@
-NCPS1/0/    NCPS@@@@
-Year1/0/    2018@@@@
-Endpart/0/@"""
+NCPS1/3/    NCPS@
+Year1/10/    2018@
+Endpart/1000/@"""
 
 #------------------------------------------
 # Font
@@ -346,7 +348,9 @@ for idx,t in enumerate(times):
 # Story -----
 # Part numbers and start times
 print("// Parts and start times")
+idx_by_name = {}
 for idx, name in enumerate(partnames):
+    idx_by_name[name] = idx
     print("#define %s (%.1f)"%(name,idx))
     print("#define %s_START (%.20f)"%(name,starttimes[idx]))
 #next
@@ -460,10 +464,14 @@ print(dedent("""\
     } //do_camera_light
     """))
 
-## Hacks: four spaces before the first char in each of these lines
-#print("#define HEY_REALSTART (%.20f)"%(startcharidxes[IDX_HEY]+4));
-#print("#define FALKEN_REALSTART (%.20f)"%(startcharidxes[IDX_FALKEN]+4));
-#
+# Hacks: four spaces before the first char in each of these lines
+print("#define NCPS1_REALSTART (%.20f)"%(
+        startcharidxes[idx_by_name['NCPS1']]+4));
+print("#define YEAR1_REALSTART (%.20f)"%(
+        startcharidxes[idx_by_name['YEAR1']]+4));
+print("#define YEAR1_CLIPCHARIDX (%.20f)"%(
+        clipcharidxes[idx_by_name['YEAR1']]+4));
+
 ## Transporter
 #print("#define XPORT_NCHARS (%.20f)" %
 #        (clipcharidxes[IDX_XPORT]-startcharidxes[IDX_XPORT])

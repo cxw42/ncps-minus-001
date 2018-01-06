@@ -30,9 +30,6 @@ precision highp int;precision highp float;
 #define ONE_OVER_HALF_PI (0.63661977236758134307553505349006)
 
 // Utils ////////////////////////////////////////////////////////////////
-float rand(float n){    // http://shadertoy.wikia.com/wiki/Noise
-    return fract(cos(n*89.42)*343.42);
-}
 <?#
 
 float scalesin(in float bot, in float top, in float x)
