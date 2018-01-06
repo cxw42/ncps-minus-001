@@ -1572,7 +1572,8 @@ void renderItAll( in vec4 story, in float the_time, in vec2 uv,
 
         // Check the hit in the polar system
         did_hit_message = is_in_basic_message(polar, first_charidx,
-                            clip_charidx, text_origin.xy);
+                            clip_charidx, text_origin.xy*vec2(0.15,1.0));
+                                // slow down the spinning     ^^^^
 
         // Now check the actual text, in screen space
         did_hit_voxel = is_in_basic_message(
@@ -1650,7 +1651,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 {
     // Init
     float the_time = iTime + START_OFS_SEC; //0.5*mod(iGlobalTime, 16.0)+S_PLAIN_START;
-    the_time += (NCPS1_START - 2.0); //DEBUG
+    //the_time += (NCPS1_START - 2.0); //DEBUG
 
     // Basic things we need
     vec2 uv = fragCoord.xy/iResolution.xy;
