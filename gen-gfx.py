@@ -2,9 +2,10 @@
 # gen-gfx.py: Print the message for ncps-minus-001.  cxw/Necroposters.  CC-BY-SA 3.0.
 
 import csv, sys
+from util import *
 
-rate = 4    # chars per sec., default
-BPS = 116.0/60.0    # bpm.  Must match the shaders (music.frag.inc)
+rate = 3    # chars per sec., default
+BPS = 270.0/60.0    # 270 bpm.  Must match the shaders (music.frag.inc)
 
 # message_human is one line per part, each line being <description>/<timeval>/<text>
 # <description> should be suitable to be uppercased to be a constant.
@@ -167,11 +168,6 @@ from textwrap import indent, dedent
 VECSZ = 4   # for make_vec4s
 
 # Helpers
-
-def id4(s, level=1):
-    """ print _s_ with a four-space indent """
-    return indent(dedent(s), prefix=(level*4)*' ')
-#id4()
 
 def make_vec4s(msg, PAD=' '):
     """ Helper for print_fullmessage_bst.  Makes vec4s holding the elements
@@ -486,4 +482,3 @@ print("#define YEAR1_CLIPCHARIDX (%.20f)"%(
 #print("#define XPORT_FADEIN_DURATION (5.0)");
 
 # vi: set ts=4 sts=4 sw=4 et ai: #
-

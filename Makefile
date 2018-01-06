@@ -3,7 +3,7 @@
 TARGETS=gfx.frag bufa.frag msx.frag
 	# note: msx has to run before gfx to set up the sync
 SYNC=msx-part-boundaries.csv
-DEPS=music.frag.inc gen-msx.py gen-gfx.py $(SYNC)
+DEPS=music.frag.inc gen-msx.py gen-gfx.py song-loader.py $(SYNC)
 
 PPFLAGS=
 	# set to -Dgs for glsl sandbox
@@ -38,12 +38,12 @@ bufa.frag: msx.frag
 # This rule modified from http://stackoverflow.com/a/397232/2877364 by
 # http://stackoverflow.com/users/49301/nathan-kurz .
 % :: %.in
-	perlpp $(PPFLAGS) -o $@ $<
+	perlpp $(PPFLAGS) $(PP) -o $@ $<
 # NOTE: the gen-msx.py and gen-gfx.py calls are done by perlpp
 
 # Special-case bufa
 bufa.frag: gfx.frag.in
-	perlpp $(PPFLAGS) -DBUFA -o $@ $<
+	perlpp $(PPFLAGS) $(PP) -DBUFA -o $@ $<
 
 # Convenience rules for regenerating only one shader
 g: gfx.frag

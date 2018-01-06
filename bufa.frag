@@ -20,9 +20,11 @@
 
 
 
-#define BPS (1.93333333333333334814)
+#define BPM (270.00000000000000000000)
+    // beats per minute
+#define BPS (4.50000000000000000000)
     // beats per sec = BPM/60 (110 bpm)
-#define SPB (0.51724137931034486204)
+#define SPB (0.22222222222222220989)
     // sec per beat, precomputed
 #define BPP (2048.0)
     // beats per pattern - make it longer than the song
@@ -33,7 +35,8 @@
 
 // Utils //////////////////////////////////////////////////////////////////
 float rand(float n){    // http://shadertoy.wikia.com/wiki/Noise
-    return fract(cos(n*89.42)*343.42);
+    // added abs - make sure it's 0..1
+    return fract(abs(cos(n*89.42))*343.42);
 }
 //################################################################
 
@@ -266,17 +269,17 @@ void init_charset()
 #define NAMEUS (7.0)
 #define NAMEUS_START (40.66666666666666429819)
 #define GREET (8.0)
-#define GREET_START (45.66666666666666429819)
+#define GREET_START (47.33333333333332859638)
 #define CREDZ (9.0)
-#define CREDZ_START (57.16666666666666429819)
+#define CREDZ_START (58.83333333333332859638)
 #define LAST1 (10.0)
-#define LAST1_START (67.33333333333332859638)
+#define LAST1_START (69.00000000000000000000)
 #define NCPS1 (11.0)
-#define NCPS1_START (72.83333333333332859638)
+#define NCPS1_START (74.50000000000000000000)
 #define YEAR1 (12.0)
-#define YEAR1_START (75.83333333333332859638)
+#define YEAR1_START (77.50000000000000000000)
 #define ENDPART (13.0)
-#define ENDPART_START (90.83333333333332859638)
+#define ENDPART_START (92.50000000000000000000)
 
 vec4 get_story(in float time)
 {   //returns vec4(partnum, charidx_frac, first_charidx, clip_charidx)
@@ -333,49 +336,49 @@ vec4 get_story(in float time)
         clip_charidx=229.0;
     } else
 
-    if(time<45.66666666666666429819) {
+    if(time<47.33333333333332859638) {
         partnum=NAMEUS;
-        charidx_frac=(time-NAMEUS_START)*4.00000000000000000000;
+        charidx_frac=(time-NAMEUS_START)*3.00000000000000000000;
         first_charidx=233.0;
         clip_charidx=253.0;
     } else
 
-    if(time<57.16666666666666429819) {
+    if(time<58.83333333333332859638) {
         partnum=GREET;
         charidx_frac=(time-GREET_START)*6.00000000000000000000;
         first_charidx=253.0;
         clip_charidx=318.0;
     } else
 
-    if(time<67.33333333333332859638) {
+    if(time<69.00000000000000000000) {
         partnum=CREDZ;
         charidx_frac=(time-CREDZ_START)*6.00000000000000000000;
         first_charidx=322.0;
         clip_charidx=379.0;
     } else
 
-    if(time<72.83333333333332859638) {
+    if(time<74.50000000000000000000) {
         partnum=LAST1;
         charidx_frac=(time-LAST1_START)*6.00000000000000000000;
         first_charidx=383.0;
         clip_charidx=412.0;
     } else
 
-    if(time<75.83333333333332859638) {
+    if(time<77.50000000000000000000) {
         partnum=NCPS1;
         charidx_frac=(time-NCPS1_START)*3.00000000000000000000;
         first_charidx=416.0;
         clip_charidx=424.0;
     } else
 
-    if(time<90.83333333333332859638) {
+    if(time<92.50000000000000000000) {
         partnum=YEAR1;
         charidx_frac=(time-YEAR1_START)*0.59999999999999997780;
         first_charidx=425.0;
         clip_charidx=433.0;
     } else
 
-    if(time<1090.83333333333325754211) {
+    if(time<1092.50000000000000000000) {
         partnum=ENDPART;
         charidx_frac=(time-ENDPART_START)*0.00100000000000000002;
         first_charidx=434.0;
@@ -540,7 +543,7 @@ vec4 get_seg_vec4(float vecidx) {
                     }else{
                         if(vecidx>=29.0) return vec4(248.0,123.0,178.0,187.0);
                         if(vecidx>=28.0) return vec4(178.0,0.0,234.0,59.0);
-                        if(vecidx>=27.0) return vec4(0.0,18.0,123.0,211.0);
+                        if(vecidx>=27.0) return vec4(0.0,162.0,123.0,211.0);
                     }
                 }
             }
@@ -1103,7 +1106,7 @@ void HitZZeroDir(in vec3 camera_pos, in vec3 ray_dir,
     hit_pos = (camera_pos + hit_t * ray_dir);
 } //HitZZeroDir
 
-/// HitZZeroDir(), but for z<>0
+/// HitZZeroDir(), but for z!=0
 void HitZDir(in vec3 camera_pos, in vec3 ray_dir, in float z,
                 out vec3 hit_pos, out float hit_t)
 {   // Find where the ray meets the z=0 plane.  The ray is
@@ -1777,19 +1780,22 @@ void renderItAll( in vec4 story, in float the_time, in vec2 uv,
             // message_hit_locn is where it hits z=MESSAGE_Z,
             // where the letters are.  For now, ignore text_origin.z.
 
-        // Map the Cartesian hit location to a polar hit location
-        vec2 polar;
-        message_hit_locn.y -= 12.0; //move the shape up on to the screen
-        float theta = atan(message_hit_locn.y, message_hit_locn.x);
-            // theta is on [-pi, pi]
-        float r = length(message_hit_locn.xy - ARC_CENTER);
-        polar.y = r - 5.0; //ARC_DEAD_RADIUS;   //DEBUG
-        polar.x = theta + PI * 20.0;   //DEBUG test
+        // Swirly thing in the back
+        if( (partnum != LINE1) && (partnum != NAMEUS) ) {
+            // Map the Cartesian hit location to a polar hit location
+            vec2 polar;
+            message_hit_locn.y -= 12.0; //move the shape up on to the screen
+            float theta = atan(message_hit_locn.y, message_hit_locn.x);
+                // theta is on [-pi, pi]
+            float r = length(message_hit_locn.xy - ARC_CENTER);
+            polar.y = r - 5.0; //ARC_DEAD_RADIUS;   //DEBUG
+            polar.x = theta + PI * 20.0;   //DEBUG test
 
-        // Check the hit in the polar system
-        did_hit_message = is_in_basic_message(polar, first_charidx,
-                            clip_charidx, text_origin.xy*vec2(0.15,1.0));
-                                // slow down the spinning     ^^^^
+            // Check the hit in the polar system
+            did_hit_message = is_in_basic_message(polar, first_charidx,
+                                clip_charidx, text_origin.xy*vec2(0.15,1.0));
+                                    // slow down the spinning     ^^^^
+        }
 
         // Now check the actual text, in screen space
         did_hit_voxel = is_in_basic_message(
@@ -1803,7 +1809,13 @@ void renderItAll( in vec4 story, in float the_time, in vec2 uv,
             vwc_normal = vec3(0.0,0.0,1.0); //out of the screen
             vshininess = 25.0;
             vambient_matl = vec3(0.0);
-            vdiffuse_matl = vec3(0.1, 0.2, 0.8);
+            if(partnum == LINE1) {
+                vdiffuse_matl = vec3(1.0,0.0,0.0);
+            } else if(partnum == NAMEUS) {
+                vdiffuse_matl = vec3(0.37254901960784314596, 0.49803921568627451677, 0.08235294117647058709);
+            } else {
+                vdiffuse_matl = vec3(0.1, 0.2, 0.8);
+            }
         }
 
 //        // Painter's algorithm (sort of)

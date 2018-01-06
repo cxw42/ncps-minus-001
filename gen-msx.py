@@ -5,7 +5,7 @@ import csv, pdb
 from textwrap import indent, dedent
 
 # *** Make sure these match music.frag.inc!
-bpm = 116
+bpm = 135
 bps = bpm/60.0
 spb = 60.0/bpm
 
@@ -469,4 +469,3 @@ if len(part_boundaries)>0:
         # next part boundary
 
 # vi: set ts=4 sts=4 sw=4 et ai: #
-

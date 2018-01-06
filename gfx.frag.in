@@ -672,7 +672,7 @@ void HitZZeroDir(in vec3 camera_pos, in vec3 ray_dir,
     hit_pos = (camera_pos + hit_t * ray_dir);
 } //HitZZeroDir
 
-/// HitZZeroDir(), but for z<>0
+/// HitZZeroDir(), but for z!=0
 void HitZDir(in vec3 camera_pos, in vec3 ray_dir, in float z,
                 out vec3 hit_pos, out float hit_t)
 {   // Find where the ray meets the z=0 plane.  The ray is
@@ -1561,19 +1561,22 @@ void renderItAll( in vec4 story, in float the_time, in vec2 uv,
             // message_hit_locn is where it hits z=MESSAGE_Z,
             // where the letters are.  For now, ignore text_origin.z.
 
-        // Map the Cartesian hit location to a polar hit location
-        vec2 polar;
-        message_hit_locn.y -= 12.0; //move the shape up on to the screen
-        float theta = atan(message_hit_locn.y, message_hit_locn.x);
-            // theta is on [-pi, pi]
-        float r = length(message_hit_locn.xy - ARC_CENTER);
-        polar.y = r - 5.0; //ARC_DEAD_RADIUS;   //DEBUG
-        polar.x = theta + PI * 20.0;   //DEBUG test
+        // Swirly thing in the back
+        if( (partnum != LINE1) && (partnum != NAMEUS) ) {
+            // Map the Cartesian hit location to a polar hit location
+            vec2 polar;
+            message_hit_locn.y -= 12.0; //move the shape up on to the screen
+            float theta = atan(message_hit_locn.y, message_hit_locn.x);
+                // theta is on [-pi, pi]
+            float r = length(message_hit_locn.xy - ARC_CENTER);
+            polar.y = r - 5.0; //ARC_DEAD_RADIUS;   //DEBUG
+            polar.x = theta + PI * 20.0;   //DEBUG test
 
-        // Check the hit in the polar system
-        did_hit_message = is_in_basic_message(polar, first_charidx,
-                            clip_charidx, text_origin.xy*vec2(0.15,1.0));
-                                // slow down the spinning     ^^^^
+            // Check the hit in the polar system
+            did_hit_message = is_in_basic_message(polar, first_charidx,
+                                clip_charidx, text_origin.xy*vec2(0.15,1.0));
+                                    // slow down the spinning     ^^^^
+        }
 
         // Now check the actual text, in screen space
         did_hit_voxel = is_in_basic_message(
@@ -1587,7 +1590,13 @@ void renderItAll( in vec4 story, in float the_time, in vec2 uv,
             vwc_normal = vec3(0.0,0.0,1.0); //out of the screen
             vshininess = 25.0;
             vambient_matl = vec3(0.0);
-            vdiffuse_matl = vec3(0.1, 0.2, 0.8);
+            if(partnum == LINE1) {
+                vdiffuse_matl = vec3(1.0,0.0,0.0);
+            } else if(partnum == NAMEUS) {
+                vdiffuse_matl = <?= rgb_from_hex '5f7f15'?>;
+            } else {
+                vdiffuse_matl = vec3(0.1, 0.2, 0.8);
+            }
         }
 
 //        // Painter's algorithm (sort of)
@@ -1661,7 +1670,8 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 <?:ifndef BUFA?>
     // Main: grab from BufA
 
-    if( (partnum == NCPS1) || (partnum == YEAR1) ) {  // No blur
+    if( (partnum == NCPS1) || (partnum == YEAR1) ||
+        (partnum == LINE1) || (partnum == NAMEUS) ) {  // No blur
         fragColor = texture(iChannel0, uv);   //exact copy
     } else
 
