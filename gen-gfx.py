@@ -30,7 +30,7 @@ BPS = 116.0/60.0    # bpm.  Must match the shaders (music.frag.inc)
 
 message_human = """\
 Blank/2/@
-Line1/-6/  you don't know It yet, but you are one of us.@@@@
+Line1/-6/    you are already one of us.@@@@
 Line2/-6/    It starts wIth an Innocent Google search.@@@@
 Line3/-6/    A forum thread last updated In 1974.
 Line4/-6/    But It needs your wIsdom...

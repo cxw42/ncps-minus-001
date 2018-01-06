@@ -1,11 +1,10 @@
 # Makefile for ncps-minus-001.  cxw/Necroposters
 
-TARGETS=msx.frag gfx.frag
-        # msx has to run before gfx to set up the sync
+TARGETS=gfx.frag bufa.frag msx.frag
+	# note: msx has to run before gfx to set up the sync
 SYNC=msx-part-boundaries.csv
 DEPS=music.frag.inc gen-msx.py gen-gfx.py $(SYNC)
 
-TARGETS=gfx.frag msx.frag
 PPFLAGS=
 	# set to -Dgs for glsl sandbox
 
@@ -31,6 +30,7 @@ gen-gfx.py: $(SYNC)
 
 # Run the music first.
 gfx.frag: msx.frag
+bufa.frag: msx.frag
 
 # Rules
 # preprocess files with perlpp from https://github.com/cxw42/perlpp,
@@ -41,12 +41,26 @@ gfx.frag: msx.frag
 	perlpp $(PPFLAGS) -o $@ $<
 # NOTE: the gen-msx.py and gen-gfx.py calls are done by perlpp
 
+# Special-case bufa
+bufa.frag: gfx.frag.in
+	perlpp $(PPFLAGS) -DBUFA -o $@ $<
+
 # Convenience rules for regenerating only one shader
 g: gfx.frag
 	cat "$<" | putclip ; echo "Paste $< where it goes."
 
 m: msx.frag
 	cat "$<" | putclip ; echo "Paste $< where it goes."
+
+a: bufa.frag
+	cat "$<" | putclip ; echo "Paste $< where it goes."
+
+ga: gfx.frag bufa.frag
+	for f in $^ ; do \
+		cat "$$f" | putclip ; \
+		echo "Paste $$f where it goes then hit Enter" ; \
+		read ; \
+	done
 
 # vi: set ts=8 sts=0 sw=8 noet ai ff=unix: #
 

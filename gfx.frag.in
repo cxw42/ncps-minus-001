@@ -1,4 +1,12 @@
-// gfx.frag by cxw/Necroposters.  CC-BY-SA 3.0
+<?# Source for gfx.frag (Image) and bufa.frag (Buf A).
+    In one file because I'm remotepartycoding :) ?>
+
+<?:ifdef BUFA ?>
+// bufa.frag
+<?:else ?>
+// gfx.frag
+<?:endif?>
+// by cxw/Necroposters.  CC-BY-SA 3.0
 // https://bitbucket.org/necroposters/ncps-minus-001
 <?= "//This file is generated from gfx.frag.in using perlpp.  " .
     "DO NOT EDIT.\n//Use https://github.com/cxw42/perlpp/, branch 'defines'." ?>
@@ -1425,15 +1433,10 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
     //the_time += (CREDZ_START - 2.0); //DEBUG
 
     vec2 uv = fragCoord.xy/iResolution.xy;
-    init_charset();
 
-#if 0
-    // Grayscale ramp for reference
-    if(fragCoord.y<10.0) {
-        fragColor = vec4(vec3(fragCoord.x/iResolution.x),1.0);
-        return; //EXIT POINT
-    }
-#endif
+<?:ifdef BUFA?>
+    // BufA: render all
+    init_charset();
 
     // --- Story ---
     vec4 story = get_story(the_time);
@@ -1693,6 +1696,11 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
         fragColor = vec4(diffuse_matl, 1.0);
     }
 
+<?:else?>
+    // Main: grab from BufA
+    fragColor = texture(iChannel0, uv);
+    //or textureOffset
+<?:endif?><?#ifdef BUFA else?>
 } //mainImage
 
 // }}}1
