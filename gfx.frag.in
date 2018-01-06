@@ -1226,11 +1226,16 @@ void do_cl_@{[shift]}(in float pn, in float cf, out vec3 cp, out vec3 cla, out v
 EOT
 } ?>
 
-<?# Create the rest of the per-part functions?>
-<?= aliascl "blank", "intro" ?>
-<?= aliascl "logofadein", "intro" ?>
-<?= aliascl "logofadeout", "intro" ?>
-<?= aliascl "greetz", "intro" ?>
+<?# Create the rest of the per-part functions ?>
+<?= aliascl "blank", "main" ?>
+<?= aliascl "line1", "main" ?>
+<?= aliascl "line2", "main" ?>
+<?= aliascl "line3", "main" ?>
+<?= aliascl "line4", "main" ?>
+<?= aliascl "line5", "main" ?>
+<?= aliascl "line6", "main" ?>
+<?= aliascl "namedrop", "main" ?>
+<?= aliascl "greetz", "main" ?>
 
 void do_cl_credz(in float partnum, in float charidx_frac, out vec3 camera_pos,
      out vec3 camera_look_at, out vec3 camera_up, out float fovy_deg,
@@ -1245,6 +1250,9 @@ void do_cl_credz(in float partnum, in float charidx_frac, out vec3 camera_pos,
     light_pos.y += 4.0 * sin(charidx_frac);
 } //do_cl_main
 
+<?= aliascl "lastword", "main" ?>
+<?= aliascl "ncps", "main" ?>
+<?= aliascl "year", "main" ?>
 <?= aliascl "endpart", "main" ?>
 
 //void do_cl_xport(in float partnum, in float charidx_frac, out vec3 camera_pos,
@@ -1416,16 +1424,6 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
     float the_time = iTime + START_OFS_SEC; //0.5*mod(iGlobalTime, 16.0)+S_PLAIN_START;
     //the_time += (CREDZ_START - 2.0); //DEBUG
 
-    // Loop the text by looping the time!
-    if(the_time >= ENDPART_START) {
-        the_time -= ENDPART_START;
-            // the excess, which is looped from MAIN_START to ENDPART_START
-        the_time = mod(the_time, ENDPART_START - MAIN_START);
-            // where we are in the loop
-        the_time += MAIN_START;
-            // since we don't loop from t=0
-    }
-
     vec2 uv = fragCoord.xy/iResolution.xy;
     init_charset();
 
@@ -1453,21 +1451,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
     // Camera processing
     mat4 view, view_inv;
 
-<?#
-    // DEBUG.  These are because the voxel marcher appears to have trouble
-    // handling rays that run along the edges of voxels.
-    camera_pos.y += 3.0;
-    camera_look_at += vec3(0.0, -1.0, 0.0);
-
-    camera_pos.y = 2.0; //DEBUG - this triggers an error condition
-    // The issues appear to be if camera_pos.y is \pm 1, 2, 3, or 4.
-    // -1.000001 fails, but
-    // -1.00001 succeeds.  Therefore, hack it in do_cam_light.
-    camera_look_at.y = 10.0*sin(the_time);	// it doesn't matter where the camera is looking
-    // The issue seems to be tied to origin, not direction.
-?>
-
-    camera_look_at.y -= 5.0;    //DEBUG
+    //camera_look_at.y -= 5.0;    //DEBUG
     lookat(camera_pos, camera_look_at, camera_up,
             view, view_inv);
 
@@ -1608,6 +1592,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 
         // Map the Cartesian hit location to a polar hit location
         vec2 polar;
+        message_hit_locn.y -= 12.0; //move the shape up on to the screen
         float theta = atan(message_hit_locn.y, message_hit_locn.x);
             // theta is on [-pi, pi]
         float r = length(message_hit_locn.xy - ARC_CENTER);
@@ -1616,6 +1601,11 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 
         // Check the hit in the polar system
         did_hit_message = is_in_basic_message(polar, first_charidx,
+                            clip_charidx, text_origin.xy);
+
+        // Now check the actual text, in screen space
+        did_hit_voxel = is_in_basic_message(
+            vec2(uv.x, uv.y)*vec2(25.0, 14.0)+vec2(0.0, -2.0), first_charidx,
                             clip_charidx, text_origin.xy);
 
 //        // Also try the logo, during the intropart and on the right
@@ -1630,14 +1620,24 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 //            );
 //        } //endif trying the voxel
 
-        // Painter's algorithm (sort of)
-        if(did_hit_message && did_hit_voxel) {
-            if(message_hit_t < voxel_hit_t) {
-                did_hit_voxel = false;
-            } else {
-                did_hit_message = false;
-            }
+        if(did_hit_voxel) {
+            did_hit_message = false;        // Real message wins
+
+            vwc_pixel = vec3(uv, 0.0);
+            vwc_normal = vec3(0.0,0.0,1.0); //out of the screen
+            vshininess = 25.0;
+            vambient_matl = vec3(0.0);
+            vdiffuse_matl = vec3(0.1, 0.2, 0.8);
         }
+
+//        // Painter's algorithm (sort of)
+//        if(did_hit_message && did_hit_voxel) {
+//            if(message_hit_t < voxel_hit_t) {
+//                did_hit_voxel = false;
+//            } else {
+//                did_hit_message = false;
+//            }
+//        }
 
         // Now at most one of message or voxel was hit.
 

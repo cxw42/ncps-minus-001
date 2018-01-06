@@ -21,12 +21,29 @@ BPS = 116.0/60.0    # bpm.  Must match the shaders (music.frag.inc)
 #IDX_FALKEN = 3
 #IDX_XPORT = 6
 
+#message_human = """\
+#Blank/2/@
+#Main/0/        yes, vIrgInIa, there Is a Necroposters deMO!@@@@
+#Greetz/0/      Greetings to bf bRs cmucc cvgm NCe pouet tpOLM and yOU!@@@@
+#Credz/0/       NCpS -1 <> COde cxw - musIc Elan <> Support psenough      Text Repeats@@@@@
+#Endpart/0/@"""
+
 message_human = """\
 Blank/2/@
-Main/0/        yes, vIrgInIa, there Is a Necroposters deMO!@@@@
-Greetz/0/      Greetings to bf bRs cmucc cvgm NCe pouet tpOLM and yOU!@@@@
-Credz/0/       NCpS -1 <> COde cxw - musIc Elan <> Support psenough      Text Repeats@@@@@
+Line1/-6/  you don't know It yet, but you are one of us.@@@@
+Line2/-6/    It starts wIth an Innocent Google search.@@@@
+Line3/-6/    A forum thread last updated In 1974.
+Line4/-6/    But It needs your wIsdom...
+Line5/-6/    ...the sIren calls...
+Line6/-6/    ...and once you hIt SubmIt, you joIn@@@@
+Namedrop/0/    the Necroposters
+Greetz/-6/      GreetIngs to bf bRs cmucc cvgm NCe pouet tpOLM and yOU!@@@@
+Credz/-6/       NCpS -1 ^ COde cxw ^ musIc Elan ^ Support psenough@@@@
+LastWord/-6/    See you on the other sIde@@@@
+NCPS/0/    NCPS@@@@
+Year/0/    2018@@@@
 Endpart/0/@"""
+
 #------------------------------------------
 # Font
 
