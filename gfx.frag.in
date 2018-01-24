@@ -241,7 +241,7 @@ void init_charset()
 // }}}1
 
 // MESSAGE ////////////////////////////////////////////
-<?= `python3 gen-gfx.py` ?><?# can't use system(): it says "bad fd" on cygwin ?>
+<?! python3 gen-gfx.py ?>
 
 // UTIL ///////////////////////////////////////////////
 // {{{1

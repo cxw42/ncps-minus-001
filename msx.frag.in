@@ -117,9 +117,7 @@ float do_square(in float time, in float freq_hz, in float period_sec)
 
 // Song data ////////////////////////////////////////////////////////////
 
-<?# `python3 gen-msx.py` ?><?# can't use system(): it says "bad fd" on cygwin ?>
-<?# This defines get_song_data_melody() and get_song_data_harmony(). ?>
-<?= `python3 song-loader.py` ?>
+<?! python3 song-loader.py ?>
 <?# This defines get_track_square, get_track_tri, get_track_noise,
     get_track_MIDINOTES ?>
 
